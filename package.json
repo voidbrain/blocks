@@ -1,5 +1,6 @@
 {
   "name": "blocks",
+  "version": "0.0.0",
   "private": true,
   "description": "Shared server-side logic packages for the voidbrain projects",
   "type": "module",
