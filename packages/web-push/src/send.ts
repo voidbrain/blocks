@@ -18,23 +18,29 @@ export interface PushResult {
   reason?: string;
 }
 
-/** Encrypts `payload` (an object is sent as JSON) for one subscription and POSTs it with a VAPID header. */
+/** A push service answers in seconds; an endpoint that never answers must not hold the caller. */
+const SEND_TIMEOUT_MS = 30_000;
+/** The most of a failure body read for its reason; the rest is cancelled. */
+const REASON_READ_BYTES = 4096;
+
+/** Encrypts `payload` (a string or Buffer is sent as is, an object is sent as JSON) for one subscription and POSTs it with a VAPID header. */
 export async function sendWebPush(
   subscription: PushSubscriptionKeys,
-  payload: string | object,
+  payload: string | Buffer | object,
   vapid: VapidKeys & { subject: string },
   fetchFn: typeof fetch = fetch,
 ): Promise<PushResult> {
   endpointOrigin(subscription.endpoint);
   const authorization = buildVapidHeader(subscription.endpoint, vapid, vapid.subject);
   const body = encryptPayload(
-    typeof payload === 'string' ? payload : JSON.stringify(payload),
+    typeof payload === 'string' || Buffer.isBuffer(payload) ? payload : JSON.stringify(payload),
     Buffer.from(subscription.p256dh, 'base64url'),
     Buffer.from(subscription.auth, 'base64url'),
   );
   const res = await fetchFn(subscription.endpoint, {
     method: 'POST',
     redirect: 'error',
+    signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     headers: {
       TTL: '86400',
       Urgency: 'normal',
@@ -57,7 +63,7 @@ export async function sendWebPush(
 async function failureReason(res: Response): Promise<string | undefined> {
   let text: string;
   try {
-    text = (await res.text()).trim();
+    text = (await readStart(res, REASON_READ_BYTES)).trim();
   } catch {
     return undefined;
   }
@@ -70,4 +76,23 @@ async function failureReason(res: Response): Promise<string | undefined> {
     // not JSON: use the text
   }
   return text.replace(/[^\x20-\x7e]/g, ' ').slice(0, 120);
+}
+
+/** The first `max` bytes of the body as text; the rest is never read. */
+async function readStart(res: Response, max: number): Promise<string> {
+  if (!res.body) return '';
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    while (size < max) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      size += value.length;
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  return Buffer.concat(chunks).subarray(0, max).toString('utf8');
 }

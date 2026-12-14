@@ -37,7 +37,11 @@ export function buildVapidHeader(endpoint: string, keys: VapidKeys, subject: str
   return `vapid t=${unsigned}.${signature}, k=${keys.publicKey}`;
 }
 
-/** The endpoint's origin, the token's audience. The error never repeats the endpoint: its path is a secret. */
+/**
+ * The endpoint's origin, the token's audience: https, or plain http on loopback (tests, local relays). The error never
+ * repeats the endpoint: its path is a secret. Which hosts may be reached (no private addresses, ideally known push
+ * services only) is the consumer's check: the endpoint comes from the subscriber.
+ */
 export function endpointOrigin(endpoint: string): string {
   let url: URL;
   try {
@@ -45,7 +49,8 @@ export function endpointOrigin(endpoint: string): string {
   } catch {
     throw new Error('Invalid push endpoint: not a URL.');
   }
-  if (url.protocol !== 'https:' && url.protocol !== 'http:')
-    throw new Error('Invalid push endpoint: an https URL is expected.');
+  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback))
+    throw new Error('Invalid push endpoint: an https URL is expected (plain http on loopback only).');
   return url.origin;
 }

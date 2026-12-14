@@ -1,3 +1,5 @@
+import { isIP } from 'node:net';
+
 const SUBJECT_ERROR =
   'Invalid VAPID subject: an https URL or mailto:name@domain.tld with a real domain (not .local or localhost).';
 
@@ -18,12 +20,18 @@ export function validateVapidSubject(value: unknown): string {
       return fail();
     }
   } else {
-    const m = /^mailto:[^\s@]+@([^\s@]+)$/.exec(value);
+    const m = /^mailto:[^\s@?]+@([^\s@?]+)$/.exec(value);
     if (!m) return fail();
     host = m[1]!;
   }
-  host = host.toLowerCase();
-  if (!host.includes('.') || host === 'localhost' || host.endsWith('.local') || host.endsWith('.localhost'))
+  host = host.toLowerCase().replace(/\.$/, '');
+  if (
+    isIP(host.replace(/^\[|\]$/g, '')) ||
+    !host.includes('.') ||
+    host === 'localhost' ||
+    host.endsWith('.local') ||
+    host.endsWith('.localhost')
+  )
     return fail();
   return value;
 }

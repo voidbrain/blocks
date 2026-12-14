@@ -28,6 +28,8 @@ if (res.expired) {
 | `validateVapidSubject(value)` | Returns the subject when it is an https URL or `mailto:` with a real domain; throws otherwise. Apple refuses `.local` and `localhost` (403 BadJwtToken) |
 | `buildVapidHeader(endpoint, keys, subject, expSeconds = 43200)` | The `Authorization: vapid t=…, k=…` value for the endpoint's origin; `expSeconds` 1 to 86400 |
 | `encryptPayload(payload, p256dh, auth)` | The `aes128gcm` body for one subscription; payload at most 3993 bytes |
-| `sendWebPush(subscription, payload, vapid, fetchFn = fetch)` | Encrypts and POSTs (TTL 24 h, urgency normal); resolves `{ ok, status, expired, reason? }`: `expired` on 404 or 410, `reason` is the push service's short reason |
+| `sendWebPush(subscription, payload, vapid, fetchFn = fetch)` | Encrypts (an object as JSON, a string or Buffer as is) and POSTs (TTL 24 h, urgency normal, 30 s timeout, no redirects); resolves `{ ok, status, expired, reason? }`: `expired` on 404 or 410, `reason` is the push service's short reason |
 
 Errors name the field at fault and never include keys, secrets or the endpoint.
+
+The endpoint comes from the browser, so treat it as untrusted: the package requires https (plain http only on loopback, for tests) and follows no redirects, but which hosts your server may reach is your check. Accept only known push services, or at least refuse private and link-local addresses, before you store a subscription.

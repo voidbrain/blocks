@@ -20,6 +20,7 @@ export function encryptPayloadWith(
   auth: Buffer,
   fixed: { salt: Buffer; privateKey?: Buffer },
 ): Buffer {
+  if (!Buffer.isBuffer(fixed.salt) || fixed.salt.length !== 16) throw new Error('Invalid salt: 16 bytes are expected.');
   if (!Buffer.isBuffer(p256dh) || p256dh.length !== 65 || p256dh[0] !== 0x04)
     throw new Error('Invalid subscription p256dh: an uncompressed P-256 public key of 65 bytes is expected.');
   if (!Buffer.isBuffer(auth) || auth.length !== 16)

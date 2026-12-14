@@ -4,10 +4,11 @@
   "parent": "F-001",
   "title": "Port the protocol code from NERV src/push.ts with a required subject",
   "goal": "The tests of F-001-T01 pass on the protocol half of NERV src/push.ts, with subject required and inputs checked.",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "src/ holds generateVapidKeys, validateVapidSubject, buildVapidHeader, encryptPayload and sendWebPush from NERV src/push.ts at origin/main; subject required and validated; no NERV payloads, storage or default subject",
-    "npm run build writes dist/*.js and .d.ts; npm run check:pack proves the tarball holds dist only; CI runs typecheck, tests with coverage, build and the pack check"
+    "npm run build writes dist/*.js and .d.ts; npm run check:pack proves the tarball holds dist only; CI runs typecheck, tests with coverage, build and the pack check",
+    "2026-12-14, implemented: src/ ported from NERV src/push.ts (origin/main); 19 tests pass including the RFC 8291 vector byte for byte; check:pack 14 files, dist only"
   ],
   "dependsOn": [
     "F-001-T01"
