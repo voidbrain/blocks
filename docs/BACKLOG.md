@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against project-harness `08de3a7`
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 9.5 h across 9 open steps of 2 features. Generated from the task files.
+**Remaining effort:** 9.75 h across 10 open steps of 3 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -49,6 +49,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-001-T01: PR #1 opened · F-001-T02: PR #1 opened · F-001-T03: PR #1 opened · F-001-T04: PR #1 opened. — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+### <a id="f-003"></a>[✨ F-003](#top)
+
+**Reconcile Harness 14.2.1 -> 14.2.2**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-003-T01 — Copy the changed file from v14.2.2 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.2 (2026-12-14) is a patch released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384). This repository is on 14.2.1. |
+| **Reproduce** | node tools/check-harness.mjs lists the copied file to update |
+| **Check** | check-harness --strict matches v14.2.2; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-003-t01"></a>F-003-T01 — Copy the changed file from v14.2.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #2 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-003.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-003-T01: PR #2 recorded. — |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
