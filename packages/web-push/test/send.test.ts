@@ -132,3 +132,64 @@ test('sendWebPush: malformed subscription keys are refused before anything is se
   }
   assert.equal(seen.length, 0);
 });
+
+test('review F-001-T03: a send gives up after a timeout (the endpoint is the subscriber’s)', async () => {
+  const { subscription, vapid } = setup();
+  const { fn, seen } = fake(() => new Response('', { status: 201 }));
+  await sendWebPush(subscription, {}, vapid, fn);
+  assert.ok(seen[0]!.init.signal instanceof AbortSignal);
+});
+
+test('review F-001-T03: a failure body is read up to 4 KB, never to its end', async () => {
+  const { subscription, vapid } = setup();
+  let pulled = 0;
+  const endless = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      pulled += 1024;
+      controller.enqueue(new TextEncoder().encode('y'.repeat(1024)));
+    },
+  });
+  const res = await sendWebPush(subscription, {}, vapid, fake(() => new Response(endless, { status: 500 })).fn);
+  assert.equal(res.reason, 'y'.repeat(120));
+  assert.ok(pulled <= 8 * 1024, `pulled ${pulled} bytes`);
+});
+
+test('review F-001-T03: a JSON null or non-ASCII reason is handled', async () => {
+  const { subscription, vapid } = setup();
+  const nul = await sendWebPush(subscription, {}, vapid, fake(() => new Response('null', { status: 400 })).fn);
+  assert.equal(nul.reason, 'null');
+  const accent = await sendWebPush(
+    subscription,
+    {},
+    vapid,
+    fake(() => new Response('{"reason":"città"}', { status: 400 })).fn,
+  );
+  assert.equal(accent.reason, 'citt ');
+});
+
+test('review F-001-T03: a fetch rejection reaches the caller', async () => {
+  const { subscription, vapid } = setup();
+  const fn = (async () => {
+    throw new TypeError('fetch failed');
+  }) as unknown as typeof fetch;
+  await assert.rejects(sendWebPush(subscription, {}, vapid, fn), /fetch failed/);
+});
+
+test('review F-001-T03: a Buffer payload is sent as its bytes, not as JSON', async () => {
+  const { ua, auth, subscription, vapid } = setup();
+  const { fn, seen } = fake(() => new Response('', { status: 201 }));
+  await sendWebPush(subscription, Buffer.from('raw bytes'), vapid, fn);
+  assert.equal(decrypt(Buffer.from(seen[0]!.init.body as Uint8Array), ua, auth).toString('utf8'), 'raw bytes');
+});
+
+test('review F-001-T03: plain http is refused except on loopback (tests and local relays)', async () => {
+  const { subscription, vapid } = setup();
+  const { fn, seen } = fake(() => new Response('', { status: 201 }));
+  await assert.rejects(
+    sendWebPush({ ...subscription, endpoint: 'http://push.example.com/x' }, {}, vapid, fn),
+    /endpoint/,
+  );
+  assert.equal(seen.length, 0);
+  for (const endpoint of ['http://127.0.0.1:8080/x', 'http://localhost:8080/x', 'http://[::1]:8080/x'])
+    assert.equal((await sendWebPush({ ...subscription, endpoint }, {}, vapid, fn)).ok, true, endpoint);
+});

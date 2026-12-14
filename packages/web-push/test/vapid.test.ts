@@ -75,7 +75,7 @@ test('buildVapidHeader: the subject is required and checked (NERV B-134: Apple r
 
 test('buildVapidHeader: an endpoint that is not an http(s) URL is refused', () => {
   const keys = generateVapidKeys();
-  for (const bad of ['not a url', 'ftp://push.example.com/x', ''])
+  for (const bad of ['not a url', 'ftp://push.example.com/x', '', 'http://push.example.com/x'])
     assert.throws(() => buildVapidHeader(bad, keys, SUBJECT), /endpoint/);
 });
 
@@ -93,6 +93,13 @@ test('validateVapidSubject: an https URL or a mailto with a dotted public domain
     'nerv',
     '',
     `https://example.org/${'a'.repeat(300)}`,
+    'https://nerv.local.',
+    'https://localhost.',
+    'mailto:a@b.local.',
+    'mailto:a@host.local?x=1',
+    'https://192.168.1.10',
+    'https://[::1]/x',
+    'mailto:a@10.0.0.1',
     42,
     undefined,
   ])

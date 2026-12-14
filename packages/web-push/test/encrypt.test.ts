@@ -75,3 +75,7 @@ test('encryptPayload: a malformed p256dh or auth secret is refused without echoi
     assert.doesNotMatch(String(e), /secret-auth/);
   }
 });
+
+test('review F-001-T03: the internal entry point refuses a salt that is not 16 bytes', () => {
+  assert.throws(() => encryptPayloadWith('x', RFC.uaPublic, RFC.auth, { salt: Buffer.alloc(8) }), /salt/);
+});

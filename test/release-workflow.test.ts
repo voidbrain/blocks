@@ -7,7 +7,7 @@ const text = readFileSync(new URL('../.github/workflows/release.yml', import.met
 const jobs = Object.fromEntries(
   text
     .slice(text.indexOf('\njobs:\n'))
-    .split(/\n(?=  [a-z]+:\n)/)
+    .split(/\n(?= {2}[a-z]+:\n)/)
     .slice(1)
     .map((block) => [/^ {2}([a-z]+):/.exec(block)![1]!, block]),
 );
