@@ -1,0 +1,16 @@
+{
+  "areas": [
+    {
+      "id": "packages",
+      "title": "Shared logic packages"
+    },
+    {
+      "id": "releases",
+      "title": "Release workflow and npm publishing"
+    },
+    {
+      "id": "maintenance",
+      "title": "Harness, CI and maintenance"
+    }
+  ]
+}
