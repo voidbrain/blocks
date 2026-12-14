@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-002-T01",
   "parent": "F-002",
-  "title": "Baseline full audit, the three reviews, and audit.enforce on",
+  "title": "Baseline full audit, the three reviews, and audit and coverage enforcement on",
   "goal": "Baseline full audit, the three reviews, and audit.enforce on",
   "status": "planned",
   "acceptance": [
-    "A full baseline audit report and manifest under docs/audits, the three reviews under docs/reviews, audit.enforce turned on; check:freshness prints none of these warnings."
+    "A full baseline audit report and manifest under docs/audits, the three reviews under docs/reviews, audit.enforce turned on; check:freshness prints none of these warnings.",
+    "coverage.enforce turned on once main holds docs/agents/coverage.json (the first PR could not: the check reads the baseline from origin/main)"
   ],
   "dependsOn": [
     "F-001-T06"
