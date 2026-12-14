@@ -34,7 +34,12 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 1,
+      "note": "opened"
+    }
+  ],
   "areas": [
     "packages"
   ]
