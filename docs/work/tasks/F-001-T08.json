@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "F-001-T08",
+  "parent": "F-001",
+  "title": "Branch protection and required check on main, as in Bricks (owner decision)",
+  "goal": "main refuses direct pushes and needs the CI check, as 🧱 Bricks does.",
+  "status": "planned",
+  "acceptance": [
+    "Bricks has (gh api repos/voidbrain/bricks/branches/main/protection, 2026-12-14): required status check check (strict false), pull request required with 0 approvals, enforce_admins true, no force pushes, no deletions. The owner OKs the same in chat; then gh api repos/voidbrain/blocks/branches/main/protection prints the same fields"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.25
+  },
+  "category": "owner-check",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}

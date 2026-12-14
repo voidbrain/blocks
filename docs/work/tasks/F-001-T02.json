@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-001-T02",
+  "parent": "F-001",
+  "title": "Port the protocol code from NERV src/push.ts with a required subject",
+  "goal": "The tests of F-001-T01 pass on the protocol half of NERV src/push.ts, with subject required and inputs checked.",
+  "status": "planned",
+  "acceptance": [
+    "src/ holds generateVapidKeys, validateVapidSubject, buildVapidHeader, encryptPayload and sendWebPush from NERV src/push.ts at origin/main; subject required and validated; no NERV payloads, storage or default subject",
+    "npm run build writes dist/*.js and .d.ts; npm run check:pack proves the tarball holds dist only; CI runs typecheck, tests with coverage, build and the pack check"
+  ],
+  "dependsOn": [
+    "F-001-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "packages"
+  ]
+}

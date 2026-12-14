@@ -32,6 +32,10 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 
 ```bash
 npm run check:freshness   # first, at session start: backlog behind main, merged branches, audit age
+npm run typecheck
+npm test
+npm run build
+npm run check:pack        # each package's tarball holds dist/ and no sources or tests <!-- project -->
 npm run check:backlog     # active record layout and lifecycle cues
 npm run format:check      # Prettier on packages/ and the project's own tools; `npm run format` fixes it <!-- project -->
 npm run lint              # ESLint with TypeScript rules <!-- project -->

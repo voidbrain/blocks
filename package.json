@@ -7,7 +7,14 @@
   "engines": {
     "node": ">=24"
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "tsc -p packages/web-push/tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "node --test --test-reporter=./tools/quiet-reporter.mjs --test-reporter-destination=stdout --test-reporter=spec --test-reporter-destination=.test-report.txt --test-timeout=60000 \"packages/*/test/*.test.ts\" \"test/*.test.ts\"",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=\"packages/*/src/**\" --test-timeout=60000 --test-reporter=./tools/quiet-reporter.mjs --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"packages/*/test/*.test.ts\" \"test/*.test.ts\" && node tools/lcov-summary.mjs",
     "coverage": "npm run test:coverage && node tools/coverage-table.mjs --write",
     "check:freshness": "node tools/check-freshness.mjs",
     "check:backlog": "node tools/check-backlog.mjs",
@@ -54,7 +61,8 @@
     "check:conflict-markers": "node tools/check-conflict-markers.mjs",
     "check:fast": "npm run format:check && npm run lint && npm run check:backlog && npm run check:rules && npm run check:tooling && npm run check:maintenance && npm run check:conflict-markers",
     "check:overlap": "node tools/overlap.mjs",
-    "new": "node tools/new.mjs"
+    "new": "node tools/new.mjs",
+    "check:pack": "node tools/check-pack.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

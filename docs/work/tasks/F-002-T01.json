@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-002-T01",
+  "parent": "F-002",
+  "title": "Baseline full audit, the three reviews, and audit.enforce on",
+  "goal": "Baseline full audit, the three reviews, and audit.enforce on",
+  "status": "planned",
+  "acceptance": [
+    "A full baseline audit report and manifest under docs/audits, the three reviews under docs/reviews, audit.enforce turned on; check:freshness prints none of these warnings."
+  ],
+  "dependsOn": [
+    "F-001-T06"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 2
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-001-T03",
+  "parent": "F-001",
+  "title": "Fresh-context security and crypto review of the package",
+  "goal": "An independent design-reviewer reads the package for crypto, signing and input-validation faults before the PR; findings fixed or recorded.",
+  "status": "planned",
+  "acceptance": [
+    "A fresh-context design-reviewer (security, crypto) reviewed src/ and tests; every finding fixed with a test or recorded with its reason in this step"
+  ],
+  "dependsOn": [
+    "F-001-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "packages"
+  ]
+}

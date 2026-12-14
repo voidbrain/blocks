@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-001-T07",
+  "parent": "F-001",
+  "title": "Move publishing to npm trusted publishing and delete NPM_TOKEN",
+  "goal": "After the first publish no stored token remains, as in Bricks.",
+  "status": "planned",
+  "acceptance": [
+    "Owner, on npmjs.com: @voidbrain/web-push, Settings, Trusted publishing, GitHub Actions: user voidbrain, repository blocks, workflow release.yml, environment npm. Then the agent changes release.yml to OIDC without the token (a PR), the next release publishes, and the owner runs: gh secret delete NPM_TOKEN --repo voidbrain/blocks. Expected: ✓ Deleted Actions secret NPM_TOKEN from voidbrain/blocks"
+  ],
+  "dependsOn": [
+    "F-001-T06"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.5
+  },
+  "category": "owner-check",
+  "prs": [],
+  "areas": [
+    "releases"
+  ]
+}

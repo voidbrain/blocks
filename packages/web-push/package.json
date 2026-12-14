@@ -1,0 +1,28 @@
+{
+  "name": "@voidbrain/web-push",
+  "version": "0.1.0",
+  "description": "Web Push protocol for Node: VAPID keys and header, RFC 8291 aes128gcm encryption, send and result",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voidbrain/blocks",
+    "directory": "packages/web-push"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}
