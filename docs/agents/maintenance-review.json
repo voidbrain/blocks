@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T18:42:34.606Z",
+  "reviewed": "2026-12-14T19:19:01.854Z",
   "policy": "7279d17b9599a2b5c93c8c0ebe4b2acd3a5dde377ecfb4de40024cf1330837df",
   "inputs": {
-    "AGENTS.md": "2c62aa69b72a79aaf3393c986b8893d12288be411ed11069b7fc740ca1f2c2a3",
+    "AGENTS.md": "d3c8bfd18e94cdd1d88384c324d1a92fb3d07c3db75f3706859b5a53bbfd2d7f",
     "docs/BACKLOG-RULES.md": "04d4ae9257a9f7bfeb2f5bfdc7d2693eefa095ff1a3317ca1943e91a341aa380",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "f1fa1b70baa15ecf9267e1f30a9c09230b77c537b5104c506a12c3ea29086166",

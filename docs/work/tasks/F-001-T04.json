@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-001-T04",
+  "parent": "F-001",
+  "title": "Release workflow: publish a package on a <name>@x.y.z tag with NPM_TOKEN",
+  "goal": "A pushed tag such as web-push@0.1.0 publishes that package with provenance, after the CI checks, the way Bricks does (verify, check, build, publish).",
+  "status": "implemented",
+  "acceptance": [
+    ".github/workflows/release.yml runs only on a pushed <name>@x.y.z tag; verify (tag on main, equal to the package version and a CHANGELOG entry), check (ci.yml), build and pack without the token, publish (environment npm, the only job with NPM_TOKEN and id-token: write; no checkout, no package scripts)",
+    "test/release-workflow.test.ts keeps these invariants in CI",
+    "Assumption stated: the owner asked for NPM_TOKEN; Bricks uses npm trusted publishing, which npm configures on an existing package only, so the token publishes the first version and F-001-T07 moves to trusted publishing",
+    "2026-12-14, implemented: .github/workflows/release.yml (verify, check, build, publish with NPM_TOKEN in environment npm) and test/release-workflow.test.ts (committed first). Assumption stated: Bricks publishes with trusted publishing; the owner asked for NPM_TOKEN, which the first publish of a new package needs anyway; F-001-T07 moves to trusted publishing"
+  ],
+  "dependsOn": [
+    "F-001-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 1,
+      "note": "opened"
+    }
+  ],
+  "areas": [
+    "releases"
+  ]
+}

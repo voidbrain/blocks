@@ -4,13 +4,96 @@ Current work ledger, reviewed 14 December 2026 against project-harness `08de3a7`
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** no open steps. Generated from the task files.
+**Remaining effort:** 9.5 h across 9 open steps of 2 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
 
+### <a id="f-001"></a>[✨ F-001](#top)
+
+**@voidbrain/web-push**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🔴 Large | 7.5 h | — | [F-002-T01](#f-002-t01) | 🤖 | 🧑‍🔧 | — |
+
+🧑 **→** Next: from tasks.
+
+| | |
+|---|---|
+| **Issue** | NERV (src/push.ts) and Grover (F-008-T07) both need the Web Push protocol: VAPID keys and header, the subject check, RFC 8291 encryption, the POST and its result. Owner decision on Grover:F-008-T09 (2026-12-14): "a. you create blocks"; design in Grover docs/decisions/web-push-shared-code.md (Grover#155). The package holds only the shared protocol half; subject is required (NERV B-134's Apple fix included). |
+| **Reproduce** | Grover cannot import NERV's push code; a copy would miss the next fix like NERV B-134. |
+| **Check** | @voidbrain/web-push 0.1.0 is on public npm with provenance, built JS and .d.ts only; its tests pass the RFC 8291 Section 5 vector, VAPID signature, subject and send cases in CI; a fresh-context security review found nothing open. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-001-t01"></a>F-001-T01 — Package scaffold and failing tests (RFC 8291 vector, NERV push tests) | — | 0 h | 1 h | Implemented; verification pending | — | [F-001-T02](#f-001-t02) | packages | PR #1 opened |
+| 🟡 Medium | <a id="f-001-t02"></a>F-001-T02 — Port the protocol code from NERV src/push.ts with a required subject | — | 0 h | 2 h | Implemented; verification pending | [F-001-T01](#f-001-t01) | [F-001-T03](#f-001-t03), [F-001-T04](#f-001-t04) | packages | PR #1 opened |
+| 🟢 Small | <a id="f-001-t03"></a>F-001-T03 — Fresh-context security and crypto review of the package | — | 0 h | 1 h | Implemented; verification pending | [F-001-T02](#f-001-t02) | [F-001-T06](#f-001-t06) | packages | PR #1 opened |
+| 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Release workflow: publish a package on a &lt;name&gt;@x.y.z tag with NPM&#95;TOKEN | — | 0 h | 2 h | Implemented; verification pending | [F-001-T02](#f-001-t02) | [F-001-T05](#f-001-t05) | releases | PR #1 opened |
+| 🟢 Small | <a id="f-001-t08"></a>F-001-T08 — Branch protection and required check on main, as in Bricks (owner decision) | — | 0 h | 0.25 h | Planned | — | — | maintenance | — |
+| 🟢 Small | <a id="f-001-t05"></a>F-001-T05 — Owner adds the NPM&#95;TOKEN repository secret | — | 0 h | 0.25 h | Planned | [F-001-T04](#f-001-t04) | [F-001-T06](#f-001-t06) | releases | — |
+| 🟢 Small | <a id="f-001-t06"></a>F-001-T06 — First publish of @voidbrain/web-push 0.1.0 (owner OK in chat) | — | 0 h | 0.5 h | Planned | [F-001-T03](#f-001-t03), [F-001-T05](#f-001-t05) | [F-001-T07](#f-001-t07), [F-002-T01](#f-002-t01) | releases | — |
+| 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0.5 h | Planned | [F-001-T06](#f-001-t06) | — | releases | — |
+| 🔴 Large | **Total** | — | 0 h (0 of 8 steps recorded) | 7.5 h | 0 of 8 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-001.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-001-T01: PR #1 opened · F-001-T02: PR #1 opened · F-001-T03: PR #1 opened · F-001-T04: PR #1 opened. — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+### <a id="f-002"></a>[✨ F-002](#top)
+
+**Baseline audit and first token, architecture and skills reviews**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | [F-001-T06](#f-001-t06) | — | ⏳ | — | — |
+
+💻 **→** Next: F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on (Planned).
+
+| | |
+|---|---|
+| **Issue** | check:freshness reports every audit area due and the token, architecture and skills reviews missing: Blocks was created on 2026-12-14 with no audit; audit.enforce is off until a baseline exists. |
+| **Reproduce** | npm run check:freshness |
+| **Check** | A full baseline audit report and manifest under docs/audits, the three reviews under docs/reviews, audit.enforce turned on; check:freshness prints none of these warnings. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
+|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-002-t01"></a>F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on | — | 0 h | 2 h | Planned | [F-001-T06](#f-001-t06) | — | maintenance |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-002.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
 
 ## How to use this file
 
