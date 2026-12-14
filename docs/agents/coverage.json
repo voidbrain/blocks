@@ -1,0 +1,14 @@
+{
+ "packages/web-push/src/": {
+  "lines": 98.1,
+  "statements": 98.1,
+  "branches": 95.7,
+  "functions": 100
+ },
+ "all": {
+  "lines": 98.1,
+  "statements": 98.1,
+  "branches": 95.7,
+  "functions": 100
+ }
+}
