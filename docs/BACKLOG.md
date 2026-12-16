@@ -1,10 +1,10 @@
 # Blocks backlog
 
-Current work ledger, reviewed 14 December 2026 against project-harness `08de3a7`. Blocks created (owner decision on Grover:F-008-T09, "a. you create blocks"); adopted `project-harness v14.2.1` (core stack, built backlog views). First package: F-001 `@voidbrain/web-push`.
+Current work ledger, reviewed 16 December 2026 against main `142a6de`. Closing sweep #4, records only, after derived-closing #3 (F-001-T01 to T03, F-003-T01) merged: F-001-T04 closed (#1, release workflow; the publish waits on the owner's NPM_TOKEN, F-001-T05, then F-001-T06), F-003 archived.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 5.5 h across 6 open steps of 2 features. Generated from the task files.
+**Remaining effort:** 3.5 h across 5 open steps of 2 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,7 +17,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 3.5 h | — | [F-002-T01](#f-002-t01) | 🤖 | 🧑‍🔧 | — |
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h | — | [F-002-T01](#f-002-t01) | 🤖 | 🧑‍🔧 | — |
 
 🧑 **→** Next: from tasks.
 
@@ -31,20 +31,20 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Release workflow: publish a package on a &lt;name&gt;@x.y.z tag with NPM&#95;TOKEN | — | 0 h | 2 h | Implemented; verification pending | — | [F-001-T05](#f-001-t05) | releases | PR #1 opened |
+| 🟢 Small | <a id="f-001-t05"></a>F-001-T05 — Owner adds the NPM&#95;TOKEN repository secret | — | 0 h | 0.25 h | Planned | — | [F-001-T06](#f-001-t06) | releases | — |
 | 🟢 Small | <a id="f-001-t08"></a>F-001-T08 — Branch protection and required check on main, as in Bricks (owner decision) | — | 0 h | 0.25 h | Planned | — | — | maintenance | — |
-| 🟢 Small | <a id="f-001-t05"></a>F-001-T05 — Owner adds the NPM&#95;TOKEN repository secret | — | 0 h | 0.25 h | Planned | [F-001-T04](#f-001-t04) | [F-001-T06](#f-001-t06) | releases | — |
 | 🟢 Small | <a id="f-001-t06"></a>F-001-T06 — First publish of @voidbrain/web-push 0.1.0 (owner OK in chat) | — | 0 h | 0.5 h | Planned | [F-001-T05](#f-001-t05) | [F-001-T07](#f-001-t07), [F-002-T01](#f-002-t01) | releases | — |
 | 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0.5 h | Planned | [F-001-T06](#f-001-t06) | — | releases | — |
-| 🟡 Medium | **Total** | — | 0 h (0 of 8 steps recorded) | 3.5 h | 3 of 8 completed | | | | |
+| 🟡 Medium | **Total** | — | 0 h (0 of 8 steps recorded) | 1.5 h | 4 of 8 completed | | | | |
 
-<details><summary>Done steps (3)</summary>
+<details><summary>Done steps (4)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-001-t01"></a>F-001-T01 — Package scaffold and failing tests (RFC 8291 vector, NERV push tests) | — | 0 h | Completed | PR #1 opened; PR #3 derived closing 2026-12-16 |
 | — | <a id="f-001-t02"></a>F-001-T02 — Port the protocol code from NERV src/push.ts with a required subject | — | 0 h | Completed | PR #1 opened; PR #3 derived closing 2026-12-16 |
 | — | <a id="f-001-t03"></a>F-001-T03 — Fresh-context security and crypto review of the package | — | 0 h | Completed | PR #1 opened; PR #3 derived closing 2026-12-16 |
+| — | <a id="f-001-t04"></a>F-001-T04 — Release workflow: publish a package on a &lt;name&gt;@x.y.z tag with NPM&#95;TOKEN | — | 0 h | Completed | PR #1 opened; PR #4 closing sweep 2026-12-16 |
 
 </details>
 
@@ -55,7 +55,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened. — |
+| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened; PR #4 closing sweep 2026-12-16. — |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
@@ -94,51 +94,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-### <a id="f-003"></a>[✨ F-003](#top)
-
-**Reconcile Harness 14.2.1 -> 14.2.2**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Harness v14.2.2 (2026-12-14) is a patch released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384). This repository is on 14.2.1. |
-| **Reproduce** | node tools/check-harness.mjs lists the copied file to update |
-| **Check** | check-harness --strict matches v14.2.2; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-003-t01"></a>F-003-T01 — Copy the changed file from v14.2.2 and move the stamp | — | 0 h | Completed | PR #2 recorded; PR #3 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-003.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-003-T01: PR #2 recorded; PR #3 derived closing 2026-12-16. — |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
