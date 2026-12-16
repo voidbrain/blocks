@@ -4,10 +4,11 @@
   "parent": "F-001",
   "title": "First publish of @voidbrain/web-push 0.1.0 (owner OK in chat)",
   "goal": "0.1.0 is on public npm with provenance and installs in a clean folder.",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner says OK in chat for the first publish; then, on the Mac: cd ~/Projects/NERV/blocks && git checkout main && git pull --ff-only && git tag web-push@0.1.0 && git push origin web-push@0.1.0. Expected: * [new tag] web-push@0.1.0 -> web-push@0.1.0, and the Release run on https://github.com/voidbrain/blocks/actions goes green (after the npm environment approval, if the owner set one)",
-    "The agent checks: npm view @voidbrain/web-push@0.1.0 version prints 0.1.0 and the npm page shows provenance; npm install @voidbrain/web-push@0.1.0 in an empty folder, then importing it lists buildVapidHeader, encryptPayload, generateVapidKeys, sendWebPush, validateVapidSubject"
+    "The agent checks: npm view @voidbrain/web-push@0.1.0 version prints 0.1.0 and the npm page shows provenance; npm install @voidbrain/web-push@0.1.0 in an empty folder, then importing it lists buildVapidHeader, encryptPayload, generateVapidKeys, sendWebPush, validateVapidSubject",
+    "2026-12-16, closed: @voidbrain/web-push 0.1.0 is published, with the owner's OK in chat on 2026-12-16 (\"auto approve too GitHub\"); the main session approved the npm environment on the owner's word. Checked again today: release run 49375479177 (tag web-push@0.1.0), attempt 3, conclusion success, with verify, check, build and publish all successful, and npm view @voidbrain/web-push@0.1.0 version prints 0.1.0. Relayed by the coordinator and not re-run here: the provenance predicate is https://slsa.dev/provenance/v1, and a clean install exports buildVapidHeader, encryptPayload, generateVapidKeys, sendWebPush and validateVapidSubject"
   ],
   "dependsOn": [
     "F-001-T03",
@@ -29,9 +30,9 @@
   "effort": {
     "size": "small",
     "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.5
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: the owner did this step; its time was not recorded.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "owner-check",
   "prs": [],
