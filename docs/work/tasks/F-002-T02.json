@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "F-002-T02",
+  "parent": "F-002",
+  "title": "Dependabot security updates and code scanning on, as in Bricks (owner: repository settings)",
+  "goal": "Blocks reports vulnerable dependencies and code-scanning alerts, as 🧱 Bricks does.",
+  "status": "planned",
+  "acceptance": [
+    "Audit 2026-12-16 finding 1: gh api repos/voidbrain/blocks --jq .security_and_analysis.dependabot_security_updates.status prints disabled and gh api repos/voidbrain/blocks/code-scanning/alerts answers \"no analysis found\"; Bricks has both. The owner turns on, at https://github.com/voidbrain/blocks/settings/security_analysis, Dependabot alerts, Dependabot security updates and CodeQL default setup. Expected: the first command prints enabled, and gh api 'repos/voidbrain/blocks/code-scanning/analyses?per_page=1' --jq length prints 1"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-16. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0.25
+  },
+  "category": "owner-check",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
