@@ -4,10 +4,11 @@
   "parent": "F-001",
   "title": "Owner adds the NPM_TOKEN repository secret",
   "goal": "The release workflow can publish @voidbrain packages.",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner, on the Mac: create a granular npm access token on npmjs.com (Access Tokens, Generate New Token, Granular: packages and scopes read and write for @voidbrain, expiry 30 days), then run: gh secret set NPM_TOKEN --repo voidbrain/blocks (paste the token when asked). Expected: ✓ Set Actions secret NPM_TOKEN for voidbrain/blocks",
-    "Check: gh secret list --repo voidbrain/blocks prints a line starting NPM_TOKEN with today's date"
+    "Check: gh secret list --repo voidbrain/blocks prints a line starting NPM_TOKEN with today's date",
+    "2026-12-16, closed: the owner set the NPM_TOKEN repository secret on 2026-12-16; checked again today: gh secret list --repo voidbrain/blocks prints \"NPM_TOKEN 2026-12-16T07:15:21Z\""
   ],
   "dependsOn": [
     "F-001-T04"
@@ -28,12 +29,17 @@
   "effort": {
     "size": "small",
     "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.25
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: the owner did this step; its time was not recorded.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 5,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "releases"
   ]
