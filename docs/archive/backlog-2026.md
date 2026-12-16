@@ -1,12 +1,18 @@
+# Closed backlog — 2026
+
+Closed records, moved from the [active backlog](../BACKLOG.md) with their full history. Dated evidence, not current status.
+
+## Closed 2026-12-16
+
 ### F-003
 
 **Reconcile Harness 14.2.1 -> 14.2.2**
 
 | Signal | Priority | Status | Effort |
 |:---:|---|---|---|
-| 🔴 | 🔹 P3 | Open | 🟡 Medium |
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
 
-💻 **→ Human action required: No**<br />Next: from tasks.
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-003-T01), each with its own dated evidence; PRs #2, #3, merged on green CI.
 
 | | |
 |---|---|
@@ -17,9 +23,9 @@
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** 2026-12-14: F-003-T01 copies the file and moves the stamp.
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-003-T01), each with its own dated evidence; PRs #2, #3, merged on green CI. 2026-12-14: F-003-T01 copies the file and moves the stamp.
 
-**Estimates:** Estimated 2026-12-14 at agent speed; not a measurement.
+**Estimates:** No remaining effort.
 
 | Field | Value |
 |---|---|
