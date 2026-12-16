@@ -201,7 +201,7 @@
   },
   "audit": {
     "days": 7,
-    "enforce": false
+    "enforce": true
   },
   "rules": {
     "agents": "AGENTS.md",
@@ -259,6 +259,6 @@
       "packages/web-push/src/"
     ],
     "drop": 2,
-    "enforce": false
+    "enforce": true
   }
 }
