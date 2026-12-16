@@ -4,10 +4,11 @@
   "parent": "F-001",
   "title": "Fresh-context security and crypto review of the package",
   "goal": "An independent design-reviewer reads the package for crypto, signing and input-validation faults before the PR; findings fixed or recorded.",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A fresh-context design-reviewer (security, crypto) reviewed src/ and tests; every finding fixed with a test or recorded with its reason in this step",
-    "2026-12-14, implemented: fresh-context design-reviewer found no blocking issue (HKDF info, salt and key freshness, header, delimiter, 3993 limit, point check, JWT claims and P1363 signature confirmed). Fixed with failing tests first: 30 s send timeout, failure body read up to 4 KB, http refused off loopback, subject trailing dot, query and IP literals refused, Buffer payload sent as bytes, 16-byte salt check. Accepted: encryptPayloadWith stays reachable by file path in dist (not in exports; a caller must pass a salt on purpose). Recorded for consumers in the README: which endpoint hosts a server may reach is the consumer’s check (no private addresses, ideally known push services). Not verified: a live push to Apple, Mozilla or FCM"
+    "2026-12-14, implemented: fresh-context design-reviewer found no blocking issue (HKDF info, salt and key freshness, header, delimiter, 3993 limit, point check, JWT claims and P1363 signature confirmed). Fixed with failing tests first: 30 s send timeout, failure body read up to 4 KB, http refused off loopback, subject trailing dot, query and IP literals refused, Buffer payload sent as bytes, 16-byte salt check. Accepted: encryptPayloadWith stays reachable by file path in dist (not in exports; a caller must pass a salt on purpose). Recorded for consumers in the README: which endpoint hosts a server may reach is the consumer’s check (no private addresses, ideally known push services). Not verified: a live push to Apple, Mozilla or FCM",
+    "2026-12-16, closed (derived closing, F-034-T02): #1 merged 2026-12-14, on green CI; validation automated"
   ],
   "dependsOn": [
     "F-001-T02"
@@ -30,13 +31,17 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 1,
       "note": "opened"
+    },
+    {
+      "pr": 3,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [
