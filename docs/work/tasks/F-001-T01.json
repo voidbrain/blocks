@@ -4,12 +4,13 @@
   "parent": "F-001",
   "title": "Package scaffold and failing tests (RFC 8291 vector, NERV push tests)",
   "goal": "The package exists and its tests describe the protocol before any code: they fail without src/. Sources: RFC 8291 Section 5 and Appendix A (https://www.rfc-editor.org/rfc/rfc8291.txt); NERV test/push.test.ts and test/push-subject.test.ts.",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "packages/web-push with package.json (@voidbrain/web-push 0.1.0, files: dist), tsconfig, README and CHANGELOG",
     "Tests: the RFC 8291 Section 5 example (encrypts to the published body, decrypts with the user agent key), a round trip, the 3993-byte payload limit, malformed p256dh and auth refused; VAPID header claims and ES256 signature checked with the public key; expiry limits; subject cases from NERV B-134; sendWebPush with a fake fetch for 201, 404, 410 and a 403 with its reason; the public API is the five functions of the design",
     "The tests are committed before src/ and fail without it",
-    "2026-12-14, implemented: tests committed before src/ (31d210e) and failing on the missing module; RFC 8291 Section 5 values checked against rfc-editor.org"
+    "2026-12-14, implemented: tests committed before src/ (31d210e) and failing on the missing module; RFC 8291 Section 5 values checked against rfc-editor.org",
+    "2026-12-16, closed (derived closing, F-034-T02): #1 merged 2026-12-14, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -31,7 +32,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
