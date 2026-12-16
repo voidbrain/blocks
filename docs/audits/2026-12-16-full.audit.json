@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-16T10:28:36.000Z",
+  "baseline": "bc1ab2c63fb898dfd718685a048274c4c108f13e",
+  "report": "docs/audits/2026-12-16-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: typecheck, lint, format:check, check:source-sizes pass; packages/web-push/src (5 files, 255 lines) read in full; no TODO or FIXME; the internal encryptPayloadWith is not reachable through the package exports",
+      "limits": "Read in full, but one reviewer; no fuzzing"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: F-001 acceptance traced: subject check before signing and before sending, RFC 8291 body, 4096-byte record, 404/410 expiry, bounded reason read, 30 s timeout, no redirects; host allow-listing is documented as the consumer's check",
+      "limits": "No live push service call; consumers (NERV, Grover) not read here"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: npm run test:coverage: 30 tests pass, none skipped; functions 90.9 % against a 100 % baseline (finding 4, test added: 31 tests, functions 100 %); RFC 8291 Section 5 vector both ways; release workflow shape tested",
+      "limits": "Unit tests only; no browser or real-device delivery test (consumers own that)"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: root README and packages/web-push/README.md match the exports, defaults (TTL 24 h, urgency normal, 30 s, expSeconds 43200) and scripts; CHANGELOG has 0.1.0",
+      "limits": "None"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: check:harness, check:rules, check:tooling, check:maintenance, check:integrations, check:backlog pass; stamp 14.2.2 while the template is at 14.8.1 (finding 2)",
+      "limits": "Template content not reviewed here"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: npm audit (all and --omit=dev) 0; no secret in git; release job alone holds NPM_TOKEN and id-token: write, runs no package script; Dependabot security updates disabled and no code-scanning analysis, unlike Bricks (finding 1, F-002-T02)",
+      "limits": "No penetration test; the earlier fresh-context crypto review (F-001-T03) relied on, not repeated"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: main CI, Backlog views and the 2026-12-16 Maintenance freshness runs green; Release run for web-push@0.1.0 green; npm run build and check:pack pass (14 files, dist only)",
+      "limits": "No new release in this audit"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-16-full.md: every active step read (F-001-T07, F-001-T08, F-002-T01) against merged PRs #1 to #5; F-002-T02 opened for finding 1; no duplicate found",
+      "limits": "Owner-held steps not re-checked with the owner"
+    }
+  },
+  "findings": [
+    {
+      "id": "blocks-2026-12-16-1",
+      "text": "Dependabot security updates are disabled and code scanning has no analysis on Blocks, while Bricks has both (F-002-T02, owner: repository settings)",
+      "evidence": "https://github.com/voidbrain/blocks/settings/security_analysis"
+    },
+    {
+      "id": "blocks-2026-12-16-2",
+      "text": "The harness stamp is 14.2.2 while the template is at 14.8.1; the reconcile waits until the template backlog is empty (session start, \"Harness release\")",
+      "evidence": ".harness.json"
+    },
+    {
+      "id": "blocks-2026-12-16-3",
+      "text": "Publishing still uses the long-lived NPM_TOKEN secret and main has no branch protection; both are planned owner steps (F-001-T07, F-001-T08)",
+      "evidence": ".github/workflows/release.yml"
+    },
+    {
+      "id": "blocks-2026-12-16-4",
+      "text": "The send.ts callback that ignores a failed body cancel never ran in tests, so functions coverage was 90.9 % against a 100 % baseline; a test was added with this audit",
+      "evidence": "packages/web-push/test/send.test.ts"
+    }
+  ]
+}

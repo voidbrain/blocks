@@ -154,6 +154,20 @@ test('review F-001-T03: a failure body is read up to 4 KB, never to its end', as
   assert.ok(pulled <= 8 * 1024, `pulled ${pulled} bytes`);
 });
 
+test('audit 2026-12-16: a failure body whose cancel fails still gives its reason', async () => {
+  const { subscription, vapid } = setup();
+  const stubborn = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      controller.enqueue(new TextEncoder().encode('z'.repeat(4096)));
+    },
+    cancel() {
+      throw new Error('invented cancel failure');
+    },
+  });
+  const res = await sendWebPush(subscription, {}, vapid, fake(() => new Response(stubborn, { status: 500 })).fn);
+  assert.equal(res.reason, 'z'.repeat(120));
+});
+
 test('review F-001-T03: a JSON null or non-ASCII reason is handled', async () => {
   const { subscription, vapid } = setup();
   const nul = await sendWebPush(subscription, {}, vapid, fake(() => new Response('null', { status: 400 })).fn);

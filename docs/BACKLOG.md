@@ -4,7 +4,7 @@ Current work ledger, reviewed 16 December 2026 against main `142a6de`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 2.75 h across 3 open steps of 2 features. Generated from the task files.
+**Remaining effort:** 1 h across 4 open steps of 2 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -69,9 +69,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on (Planned).
+💻 **→** Next: F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -81,10 +81,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-002-t01"></a>F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on | — | 0 h | 2 h | Planned | maintenance |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-002-t01"></a>F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #6 implements (queue X1K) |
+| 🟢 Small | <a id="f-002-t02"></a>F-002-T02 — Dependabot security updates and code scanning on, as in Bricks (owner: repository settings) | — | 0 h | 0.25 h | Planned | maintenance | PR #6 recorded (audit finding 1) |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.25 h | 0 of 2 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -93,7 +94,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-002-T01: PR #6 implements (queue X1K) · F-002-T02: PR #6 recorded (audit finding 1). — |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
