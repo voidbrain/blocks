@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-004-T01",
+  "parent": "F-004",
+  "title": "Reconcile copied and adapted files to v14.9.0 and move the stamp",
+  "goal": "Reconcile copied and adapted files to v14.9.0 and move the stamp",
+  "status": "implemented",
+  "acceptance": [
+    "node tools/check-harness.mjs --strict matches v14.9.0; .harness.json version is 14.9.0; check:fast, typecheck, test, build and check:pack green; CI green.",
+    "2026-12-21, implemented: 14.2.2 -> 14.9.0. All copied tools/docs re-copied from the tag (check-harness --strict passes); added copied tools/worktree-sweep.mjs (+ worktree:sweep script) and docs/agents/parallel-work-tasks.md; added adapted docs/backlog/records-json.md and docs/decisions/README.md; carried the AGENTS ask-first worktree-sweep exception and push-guard adapter line; reconciled docs/BACKLOG-RULES.md (F-154 closing wording) keeping the project name; the no-UI STYLE-GUIDE and the no-UI AGENTS style line stay; added the 14.7.0 CI concurrency block to .github/workflows/ci.yml; maintenance review re-recorded. Skipped: .github/dependabot.yml (owner-gated, tracked by F-002-T02) and the Claude Code guard matcher (no .claude/settings.json)."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-20",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
