@@ -31,7 +31,12 @@
     "agentHours": 2
   },
   "category": "docs",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 9,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
