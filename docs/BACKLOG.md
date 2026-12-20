@@ -4,7 +4,7 @@ Current work ledger, reviewed 16 December 2026 against main `142a6de`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 1 h across 4 open steps of 2 features. Generated from the task files.
+**Remaining effort:** 2 h across 5 open steps of 3 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -98,6 +98,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+### <a id="f-004"></a>[✨ F-004](#top)
+
+**Reconcile Harness 14.2.2 -> 14.9.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-004-T01 — Reconcile copied and adapted files to v14.9.0 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness template is at v14.9.0 (14.3-14.9: Claude Code guard refuses an unbriefed agent/PR update/manual merge, worktree sweep and free-disk guard, note and style-entry files, newer-push CI cancel, records-only trains and the F-154 closing rule). Blocks is on 14.2.2; check:freshness reports copied files to update and adapted pages to reconcile. |
+| **Reproduce** | node tools/reconcile-preview.mjs --template=../project-harness lists the copy updates and adapted-file reviews; npm run check:freshness reports the template release. |
+| **Check** | node tools/check-harness.mjs --strict matches v14.9.0; .harness.json version is 14.9.0; check:fast, typecheck, test, build and check:pack green; CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-004-t01"></a>F-004-T01 — Reconcile copied and adapted files to v14.9.0 and move the stamp | — | 0 h | 1 h | Implemented; verification pending | maintenance | PR #7 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-004.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-004-T01: PR #7 recorded. — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
 
 </details>
 

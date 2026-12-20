@@ -30,4 +30,4 @@ docs/                  backlog sources (docs/work), rules, area notes, audits
 - [Backlog](https://github.com/voidbrain/blocks/blob/backlog-views/docs/BACKLOG.md): current bugs and features, with their status and next action ([rules](docs/BACKLOG-RULES.md)); `npm run work:build` writes it locally.
 - [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md): how the packages talk (errors and docs).
 
-This project adopts [project-harness](https://github.com/voidbrain/project-harness) 14.2.1. Licence: MIT.
+This project adopts [project-harness](https://github.com/voidbrain/project-harness) 14.9.0. Licence: MIT.
