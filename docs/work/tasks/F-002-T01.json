@@ -39,6 +39,10 @@
     {
       "pr": 6,
       "note": "implements (queue X1K)"
+    },
+    {
+      "pr": 8,
+      "note": "derived closing 2026-12-21"
     }
   ],
   "areas": [
