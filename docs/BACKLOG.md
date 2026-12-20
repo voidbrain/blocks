@@ -1,10 +1,10 @@
 # Blocks backlog
 
-Current work ledger, reviewed 16 December 2026 against main `142a6de`. Closing sweep #4, records only, after derived-closing #3 (F-001-T01 to T03, F-003-T01) merged: F-001-T04 closed (#1, release workflow; the publish waits on the owner's NPM_TOKEN, F-001-T05, then F-001-T06), F-003 archived.
+Current work ledger, reviewed 21 December 2026 against main `3aaf9bb`. Reconciled to main after #4 (closing sweep), #5 (F-001-T05/T06 closed, web-push 0.1.0 published) and #6 (F-002-T01 baseline audit, reviews, enforcement), all merged on green CI. Closed step F-002-T01 (derived closing); F-002 stays open for F-002-T02 (owner).
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 2 h across 5 open steps of 3 features. Generated from the task files.
+**Remaining effort:** 2 h across 4 open steps of 3 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -71,7 +71,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on (Implemented; verification pending).
+💻 **→** Next: F-002-T02 — Dependabot security updates and code scanning on, as in Bricks (owner: repository settings) (Planned).
 
 | | |
 |---|---|
@@ -83,9 +83,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-002-t01"></a>F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #6 implements (queue X1K) |
 | 🟢 Small | <a id="f-002-t02"></a>F-002-T02 — Dependabot security updates and code scanning on, as in Bricks (owner: repository settings) | — | 0 h | 0.25 h | Planned | maintenance | PR #6 recorded (audit finding 1) |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.25 h | 0 of 2 completed | | |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.25 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-002-t01"></a>F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on | — | 0 h | Completed | PR #6 implements (queue X1K); PR #8 derived closing 2026-12-21 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -94,7 +101,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-002-T01: PR #6 implements (queue X1K) · F-002-T02: PR #6 recorded (audit finding 1). — |
+| PR / evidence | Steps: F-002-T01: PR #6 implements (queue X1K); PR #8 derived closing 2026-12-21 · F-002-T02: PR #6 recorded (audit finding 1). — |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
