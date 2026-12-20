@@ -4,11 +4,12 @@
   "parent": "F-002",
   "title": "Baseline full audit, the three reviews, and audit and coverage enforcement on",
   "goal": "Baseline full audit, the three reviews, and audit.enforce on",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A full baseline audit report and manifest under docs/audits, the three reviews under docs/reviews, audit.enforce turned on; check:freshness prints none of these warnings.",
     "coverage.enforce turned on once main holds docs/agents/coverage.json (the first PR could not: the check reads the baseline from origin/main)",
-    "2026-12-16, implemented (queue X1K, branch queue/x1k-1216): full baseline audit docs/audits/2026-12-16-full.md with its .audit.json (baseline bc1ab2c, all eight areas checked, four findings); token, architecture and skills reviews under docs/reviews/<kind>/2026-12-16.md; audit.enforce and coverage.enforce true in .harness.json. Main's coverage baseline (functions 100 %) was above the code's 90.9 %, so the audit added the missing send.ts test (functions 100 %) before turning coverage.enforce on. check:freshness now prints no audit or review warning; it still lists the 14.8.1 harness reconcile, which is not this step's. Finding 1 became the owner step F-002-T02"
+    "2026-12-16, implemented (queue X1K, branch queue/x1k-1216): full baseline audit docs/audits/2026-12-16-full.md with its .audit.json (baseline bc1ab2c, all eight areas checked, four findings); token, architecture and skills reviews under docs/reviews/<kind>/2026-12-16.md; audit.enforce and coverage.enforce true in .harness.json. Main's coverage baseline (functions 100 %) was above the code's 90.9 %, so the audit added the missing send.ts test (functions 100 %) before turning coverage.enforce on. check:freshness now prints no audit or review warning; it still lists the 14.8.1 harness reconcile, which is not this step's. Finding 1 became the owner step F-002-T02",
+    "2026-12-21, closed (derived closing): PR #6 merged 2026-12-16 on green CI; the baseline audit, the three reviews and audit.enforce/coverage.enforce are in place on main; validation automated (merged green CI). F-002 stays open for F-002-T02 (owner: Dependabot and code scanning)."
   ],
   "dependsOn": [
     "F-001-T06"
@@ -38,6 +39,10 @@
     {
       "pr": 6,
       "note": "implements (queue X1K)"
+    },
+    {
+      "pr": 8,
+      "note": "derived closing 2026-12-21"
     }
   ],
   "areas": [
