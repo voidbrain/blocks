@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-005-T01",
+  "parent": "F-005",
+  "title": "Full audit of all eight areas; dated report and manifest; findings under owning IDs",
+  "goal": "Full audit of all eight areas; dated report and manifest; findings under owning IDs",
+  "status": "implemented",
+  "acceptance": [
+    "docs/audits/2026-12-20-full.md and its .audit.json cover all eight areas with evidence and limits; check:audits passes; findings tracked under owning IDs.",
+    "2026-12-20, implemented: full audit, baseline 3aaf9bb, all eight areas checked, reflecting the 14.9.0 reconcile (PR #7). Code inspected directly (typecheck/lint/31 tests/coverage 98.43% lines/94.94% branches/0 vulns). No confirmed bug. Five findings: 1 Dependabot+CodeQL off (F-002-T02, owner), 2 NPM_TOKEN+no branch protection (F-001-T07/T08, owner), 3 harness stale -> resolved by PR #7, 4 README harness version stale -> fixed in PR #7, 5 low-value endpoint double-parse proposal (no record). check:audits passes; every actionable finding maps to an existing owning ID, so no new defect record."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-20",
+    "agentHours": 2
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 9,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
