@@ -4,7 +4,7 @@ Current work ledger, reviewed 21 December 2026 against main `3aaf9bb`. Reconcile
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 2 h across 4 open steps of 3 features. Generated from the task files.
+**Remaining effort:** 4 h across 5 open steps of 4 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -140,6 +140,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-004-T01: PR #7 recorded. — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+### <a id="f-005"></a>[✨ F-005](#top)
+
+**Periodic full audit 2026-12-20**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-005-T01 — Full audit of all eight areas; dated report and manifest; findings under owning IDs (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | check:audits comes due on the 7-day interval; the baseline audit was 2026-12-16. A fresh full audit of all eight areas is due, reflecting the harness 14.9.0 reconcile. |
+| **Reproduce** | npm run check:audits reports the audit stale; node tools/check-freshness.mjs lists the audit age. |
+| **Check** | docs/audits/2026-12-20-full.md and its .audit.json cover all eight areas with evidence and limits; check:audits passes; findings tracked under owning IDs. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-005-t01"></a>F-005-T01 — Full audit of all eight areas; dated report and manifest; findings under owning IDs | — | 0 h | 2 h | Implemented; verification pending | maintenance | PR #9 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-005.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-005-T01: PR #9 recorded. — |
 | Opened | 2026-12-20 |
 | Verification | Pending |
 | Reviewed | 2026-12-20 |

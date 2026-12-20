@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-20T23:06:43.179Z",
+  "baseline": "3aaf9bbd48629143573238560f79f2b773e66a0d",
+  "report": "docs/audits/2026-12-20-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "Read all 5 source files; no TODO/FIXME/stub, no @ts-ignore or eslint-disable; endpointOrigin and encryptPayloadWith are reached (send.ts, tests); errors name the field and never echo keys/auth/payload/endpoint; typecheck and lint clean.",
+      "limits": "Static reading; crypto paths exercised only by the RFC vector and the existing boundary tests, not fuzzed."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Traced against RFC 8291 (HKDF key/nonce, 0x02 delimiter, 21-byte header, rs=4096) and RFC 8292 (ES256 JWT, aud=origin, exp<=24h); boundaries enforced and tested (salt 16B, p256dh 65B/0x04/on-curve, auth 16B, payload<=3993B, expSeconds 1..86400); send maps 404/410->expired.",
+      "limits": "No live interop with Apple/FCM/Mozilla; confirmed against the specs and the published RFC 8291 section 5 vector only."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "31 tests pass; RFC 8291 section 5 vector encrypt+decrypt, fresh-salt/key uniqueness, max-payload boundary, malformed-input refusal without echo, VAPID JWT structure, subject cases (NERV B-134), endpoint origin, timeout, expired, reason sanitisation, release-workflow invariants; coverage lines 98.43%, branches 94.94%.",
+      "limits": "Line/branch coverage, not mutation; no browser/device interop test (not applicable to a server-side protocol package)."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "Root README, package README and CHANGELOG match the code: public API table, limits, error policy and byte limits all correct.",
+      "limits": "One stale line: root README states project-harness 14.2.1 (finding 4), fixed in PR #7."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": ".harness.json 14.2.2 at baseline; reconcile to 14.9.0 in PR #7 (F-004) where check-harness --strict matches the tag; copied/adapted/forked consistent; maintenance review current; check:rules clean.",
+      "limits": "The reconcile is not yet merged; the harness area is assessed on PR #7's branch."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "No runtime dependency; npm audit and deps:audit report 0 findings; errors never include keys/auth/payload/endpoint (tested); https-only endpoint (loopback http for tests), no redirects, 30s timeout; VAPID subject refuses .local/.localhost/IP/trailing-dot.",
+      "limits": "Repository settings are owner-only and were not changed: Dependabot and code scanning off (finding 1); long-lived NPM_TOKEN and no branch protection (finding 2). No live secret-exposure or supply-chain scan beyond the above; repository-settings status reuses the 2026-12-16 queries."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "CI green on main (run 49776096995, #6); release workflow tag-triggered only, top-level permissions {}, verify checks tag/main/version/changelog, only publish holds the token and id-token:write, checks out no code, --ignore-scripts; @voidbrain/web-push@0.1.0 published with provenance (unpacked 17217 B).",
+      "limits": "No test publish this audit; publish correctness relied on registry metadata and the release-workflow test."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "All active steps read: F-001-T07/T08 (owner, planned), F-002-T02 (owner, planned), F-004-T01 (reconcile, implemented in #7); F-003 archived; no duplicate ID, no overlapping/contradicting steps; check:backlog passes with archive lines intact.",
+      "limits": "Owner-held steps not re-confirmed with the owner."
+    }
+  },
+  "findings": [
+    {
+      "id": "blocks-2026-12-20-1",
+      "text": "Dependabot security updates and code scanning (CodeQL) are off on the repository (owner-only setting); carried from 2026-12-16-1. No runtime dependency limits the exposure to the toolchain.",
+      "evidence": "docs/audits/2026-12-16-full.md"
+    },
+    {
+      "id": "blocks-2026-12-20-2",
+      "text": "Publishing uses the long-lived NPM_TOKEN secret and main has no branch protection; carried from 2026-12-16-3. Planned under F-001-T07 (trusted publishing) and F-001-T08 (branch protection).",
+      "evidence": ".github/workflows/release.yml"
+    },
+    {
+      "id": "blocks-2026-12-20-3",
+      "text": "Harness stamp was 14.2.2 behind the 14.9.0 template (was 2026-12-16-2); resolved by this sweep's reconcile in PR #7 (F-004), check-harness --strict clean.",
+      "evidence": ".harness.json"
+    },
+    {
+      "id": "blocks-2026-12-20-4",
+      "text": "Root README footer states 'project-harness 14.2.1', stale against the 14.2.2 stamp on main and the 14.9.0 reconcile; fixed in PR #7.",
+      "evidence": "README.md"
+    },
+    {
+      "id": "blocks-2026-12-20-5",
+      "text": "Proposal (low value, no record opened): sendWebPush parses the endpoint via endpointOrigin and then buildVapidHeader parses it again; a deliberate fail-fast, a negligible second URL parse. Owner may leave as is.",
+      "evidence": "packages/web-push/src/send.ts"
+    }
+  ]
+}
