@@ -1,1 +1,1 @@
-{"version":1,"fence":1,"claims":[{"task":"F-001-T07","owner":"blocks-lane","baseline":"6954f94316602f4df35cfed165c8fba197b3dfd0","branch":"main","resources":["AGENTS.md"],"profile":null,"fence":1,"leaseId":"f669557a-2f09-41e7-aa12-11ec74f610e1","expires":1797868547521,"state":"active"}]}
+{"version":1,"fence":1,"claims":[{"task":"F-001-T07","owner":"blocks-lane","baseline":"6954f94316602f4df35cfed165c8fba197b3dfd0","branch":"main","resources":["AGENTS.md"],"profile":null,"fence":1,"leaseId":"f669557a-2f09-41e7-aa12-11ec74f610e1","expires":1797868547521,"state":"released"}]}
