@@ -9,7 +9,8 @@
     "Owner, on npmjs.com: @voidbrain/web-push, Settings, Trusted publishing, GitHub Actions: user voidbrain, repository blocks, workflow release.yml, environment npm. Then the agent changes release.yml to OIDC without the token (a PR), the next release publishes, and the owner runs: gh secret delete NPM_TOKEN --repo voidbrain/blocks. Expected: ✓ Deleted Actions secret NPM_TOKEN from voidbrain/blocks",
     "2026-12-16: unblocked, since the first publish is done (F-001-T06 closed). It waits on the owner turning on npm trusted publishing for @voidbrain/web-push",
     "2026-12-21: owner in chat \"done\": npm trusted publishing is set for @voidbrain/web-push (GitHub Actions, voidbrain/blocks, release.yml, environment npm), with Publish directly on and Manage dist-tags off; the agent part (release.yml to OIDC, then the owner deletes NPM_TOKEN) is ready",
-    "2026-12-21, implemented: release.yml publishes through npm trusted publishing (id-token: write on the publish job, environment npm, --provenance kept, no NODE_AUTH_TOKEN, NPM_TOKEN or registry-url, pinned npm 11.21.3 >= 11.5.1); test/release-workflow.test.ts checks it. PR #13. Stays open until the next release publishes through OIDC; then the owner runs gh secret delete NPM_TOKEN --repo voidbrain/blocks"
+    "2026-12-21, implemented: release.yml publishes through npm trusted publishing (id-token: write on the publish job, environment npm, --provenance kept, no NODE_AUTH_TOKEN, NPM_TOKEN or registry-url, pinned npm 11.21.3 >= 11.5.1); test/release-workflow.test.ts checks it. PR #13. Stays open until the next release publishes through OIDC; then the owner runs gh secret delete NPM_TOKEN --repo voidbrain/blocks",
+    "2026-12-21: owner in chat \"Deleted Actions secret NPM_TOKEN from voidbrain/blocks\", before the first OIDC release; gh secret list -R voidbrain/blocks lists no secret. Owner part done. Remaining (agent): the first release publishes through OIDC with a successful run, its publish log (--loglevel verbose, release.yml:139) checked; there is no token to fall back on"
   ],
   "dependsOn": [
     "F-001-T06"
@@ -33,8 +34,7 @@
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-21",
     "agentHours": 0,
-    "ownerHours": 0.25,
-    "ownerKind": "procedure"
+    "ownerHours": 0
   },
   "category": "owner-check",
   "prs": [
@@ -49,10 +49,13 @@
     {
       "pr": 13,
       "note": "OIDC release.yml"
+    },
+    {
+      "pr": 14,
+      "note": "records: owner deleted NPM_TOKEN 2026-12-21, F-002 closed"
     }
   ],
   "areas": [
     "releases"
-  ],
-  "ownerLink": "docs/work/records/F-001.md"
+  ]
 }

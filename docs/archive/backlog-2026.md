@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 0 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 3 | 0 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 0 |
 <!-- archive-recap:end -->
 
@@ -116,6 +116,40 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-20 |
 | Verification | Pending |
 | Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### F-002
+
+**Baseline audit and first token, architecture and skills reviews**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: Closed 2026-12-21: F-002-T01 (PR #6, baseline audit and reviews) and F-002-T02 (PR #13; Dependabot security updates enabled, CodeQL default setup configured, first run https://github.com/voidbrain/blocks/actions/runs/50811527330) closed on green CI; no step remains.
+
+| | |
+|---|---|
+| **Issue** | check:freshness reports every audit area due and the token, architecture and skills reviews missing: Blocks was created on 2026-12-14 with no audit; audit.enforce is off until a baseline exists. |
+| **Reproduce** | npm run check:freshness |
+| **Check** | A full baseline audit report and manifest under docs/audits, the three reviews under docs/reviews, audit.enforce turned on; check:freshness prints none of these warnings. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: Closed 2026-12-21: F-002-T01 (PR #6, baseline audit and reviews) and F-002-T02 (PR #13; Dependabot security updates enabled, CodeQL default setup configured, first run https://github.com/voidbrain/blocks/actions/runs/50811527330) closed on green CI; no step remains. 2026-12-16: F-002-T01 implemented on branch queue/x1k-1216, PR #6 (audit docs/audits/2026-12-16-full.md, reviews under docs/reviews/, audit and coverage enforcement on); next F-002-T02, owner: Dependabot security updates and code scanning, as in Bricks.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
