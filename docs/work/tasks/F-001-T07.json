@@ -49,6 +49,10 @@
     {
       "pr": 13,
       "note": "OIDC release.yml"
+    },
+    {
+      "pr": 14,
+      "note": "records: owner deleted NPM_TOKEN 2026-12-21, F-002 closed"
     }
   ],
   "areas": [
