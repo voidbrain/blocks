@@ -17,9 +17,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.5 h | — | — | 🤖 | 🧑‍🔧 | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-🧑 **→** Next: from tasks.
+💻 **→** Next: F-001-T07, release.yml publishes through npm trusted publishing (owner set the publisher 2026-12-21); after the first OIDC release the owner deletes the NPM_TOKEN secret (recorded in F-001-T07). PR #12.
 
 | | |
 |---|---|
