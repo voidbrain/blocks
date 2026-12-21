@@ -13,3 +13,9 @@ Closing sweep #4, records only, after derived-closing #3 (F-001-T01 to T03, F-00
 ## 2026-12-21 — main `3aaf9bb`
 
 Reconciled to main after #4 (closing sweep), #5 (F-001-T05/T06 closed, web-push 0.1.0 published) and #6 (F-002-T01 baseline audit, reviews, enforcement), all merged on green CI. Closed step F-002-T01 (derived closing); F-002 stays open for F-002-T02 (owner).
+
+## 2026-12-21 — main `6680f68`
+
+Closing sweep #PRNUM, records only: #7, #8 and #9 merged on green CI; F-004 (Harness 14.9.0) and F-005 (full audit) closed. No audit due.
+
+Main CI green on every completed run since 2026-12-14 except 49363550618 (2026-12-14, the v14.2.1 adoption: a deterministic npm EINVALIDPURLTYPE error, fixed by a later commit, not a flake); scheduled Maintenance freshness green daily. Closed F-004 (F-004-T01) on #7: check-harness --strict matches v14.9.0 on main. Closed F-005 (F-005-T01) on #9: check:audits reports all eight areas fresh; its findings live under F-002-T02, F-001-T07 and F-001-T08 (owner).
