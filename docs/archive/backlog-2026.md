@@ -9,6 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 0 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 0 |
 <!-- archive-recap:end -->
 
@@ -44,6 +45,77 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-21"></a>
+## Closed 2026-12-21
+
+### F-004
+
+**Reconcile Harness 14.2.2 -> 14.9.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: Closed 2026-12-21 (closing sweep): PR #7 merged 2026-12-20 on green CI (push run on main green); check-harness --strict matches v14.9.0 on main 6680f68.
+
+| | |
+|---|---|
+| **Issue** | Harness template is at v14.9.0 (14.3-14.9: Claude Code guard refuses an unbriefed agent/PR update/manual merge, worktree sweep and free-disk guard, note and style-entry files, newer-push CI cancel, records-only trains and the F-154 closing rule). Blocks is on 14.2.2; check:freshness reports copied files to update and adapted pages to reconcile. |
+| **Reproduce** | node tools/reconcile-preview.mjs --template=../project-harness lists the copy updates and adapted-file reviews; npm run check:freshness reports the template release. |
+| **Check** | node tools/check-harness.mjs --strict matches v14.9.0; .harness.json version is 14.9.0; check:fast, typecheck, test, build and check:pack green; CI green. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: Closed 2026-12-21 (closing sweep): PR #7 merged 2026-12-20 on green CI (push run on main green); check-harness --strict matches v14.9.0 on main 6680f68. 2026-12-20: opened; first step F-004-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### F-005
+
+**Periodic full audit 2026-12-20**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: Closed 2026-12-21 (closing sweep): PR #9 merged 2026-12-20 on green CI; check:audits reports all eight areas fresh from docs/audits/2026-12-20-full.md; findings tracked under F-002-T02, F-001-T07, F-001-T08.
+
+| | |
+|---|---|
+| **Issue** | check:audits comes due on the 7-day interval; the baseline audit was 2026-12-16. A fresh full audit of all eight areas is due, reflecting the harness 14.9.0 reconcile. |
+| **Reproduce** | npm run check:audits reports the audit stale; node tools/check-freshness.mjs lists the audit age. |
+| **Check** | docs/audits/2026-12-20-full.md and its .audit.json cover all eight areas with evidence and limits; check:audits passes; findings tracked under owning IDs. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: Closed 2026-12-21 (closing sweep): PR #9 merged 2026-12-20 on green CI; check:audits reports all eight areas fresh from docs/audits/2026-12-20-full.md; findings tracked under F-002-T02, F-001-T07, F-001-T08. 2026-12-20: opened; first step F-005-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
 
 </details>
 

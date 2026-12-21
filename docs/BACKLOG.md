@@ -1,10 +1,10 @@
 # Blocks backlog
 
-Current work ledger, reviewed 21 December 2026 against main `3aaf9bb`. Reconciled to main after #4 (closing sweep), #5 (F-001-T05/T06 closed, web-push 0.1.0 published) and #6 (F-002-T01 baseline audit, reviews, enforcement), all merged on green CI. Closed step F-002-T01 (derived closing); F-002 stays open for F-002-T02 (owner).
+Current work ledger, reviewed 21 December 2026 against main `6680f68`. Closing sweep #10, records only: #7, #8 and #9 merged on green CI; F-004 (Harness 14.9.0) and F-005 (full audit) closed. No audit due.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 4 h across 5 open steps of 4 features. Generated from the task files.
+**Remaining effort:** 1 h across 3 open steps of 2 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -105,82 +105,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
-
-</details>
-
----
-### <a id="f-004"></a>[✨ F-004](#top)
-
-**Reconcile Harness 14.2.2 -> 14.9.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-004-T01 — Reconcile copied and adapted files to v14.9.0 and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Harness template is at v14.9.0 (14.3-14.9: Claude Code guard refuses an unbriefed agent/PR update/manual merge, worktree sweep and free-disk guard, note and style-entry files, newer-push CI cancel, records-only trains and the F-154 closing rule). Blocks is on 14.2.2; check:freshness reports copied files to update and adapted pages to reconcile. |
-| **Reproduce** | node tools/reconcile-preview.mjs --template=../project-harness lists the copy updates and adapted-file reviews; npm run check:freshness reports the template release. |
-| **Check** | node tools/check-harness.mjs --strict matches v14.9.0; .harness.json version is 14.9.0; check:fast, typecheck, test, build and check:pack green; CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-004-t01"></a>F-004-T01 — Reconcile copied and adapted files to v14.9.0 and move the stamp | — | 0 h | 1 h | Implemented; verification pending | maintenance | PR #7 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-004.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-004-T01: PR #7 recorded. — |
-| Opened | 2026-12-20 |
-| Verification | Pending |
-| Reviewed | 2026-12-20 |
-
-</details>
-
----
-### <a id="f-005"></a>[✨ F-005](#top)
-
-**Periodic full audit 2026-12-20**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-005-T01 — Full audit of all eight areas; dated report and manifest; findings under owning IDs (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | check:audits comes due on the 7-day interval; the baseline audit was 2026-12-16. A fresh full audit of all eight areas is due, reflecting the harness 14.9.0 reconcile. |
-| **Reproduce** | npm run check:audits reports the audit stale; node tools/check-freshness.mjs lists the audit age. |
-| **Check** | docs/audits/2026-12-20-full.md and its .audit.json cover all eight areas with evidence and limits; check:audits passes; findings tracked under owning IDs. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-005-t01"></a>F-005-T01 — Full audit of all eight areas; dated report and manifest; findings under owning IDs | — | 0 h | 2 h | Implemented; verification pending | maintenance | PR #9 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-005.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-005-T01: PR #9 recorded. — |
-| Opened | 2026-12-20 |
-| Verification | Pending |
-| Reviewed | 2026-12-20 |
 
 </details>
 
