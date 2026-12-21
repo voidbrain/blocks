@@ -4,9 +4,10 @@
   "parent": "F-001",
   "title": "Branch protection and required check on main, as in Bricks (owner decision)",
   "goal": "main refuses direct pushes and needs the CI check, as 🧱 Bricks does.",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "Bricks has (gh api repos/voidbrain/bricks/branches/main/protection, 2026-12-14): required status check check (strict false), pull request required with 0 approvals, enforce_admins true, no force pushes, no deletions. The owner OKs the same in chat; then gh api repos/voidbrain/blocks/branches/main/protection prints the same fields"
+    "Bricks has (gh api repos/voidbrain/bricks/branches/main/protection, 2026-12-14): required status check check (strict false), pull request required with 0 approvals, enforce_admins true, no force pushes, no deletions. The owner OKs the same in chat; then gh api repos/voidbrain/blocks/branches/main/protection prints the same fields",
+    "2026-12-21, closed: gh api repos/voidbrain/blocks/branches/main/protection shows required check \"check\" (strict false), pull request required with 0 approvals, enforce_admins true, no force pushes, no deletions: the same as Bricks; already in place, so nothing to apply"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,10 +28,15 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 11,
+      "note": "records"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
