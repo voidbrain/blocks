@@ -1,10 +1,10 @@
 # Blocks backlog
 
-Current work ledger, reviewed 21 December 2026 against main `6680f68`. Closing sweep #10, records only: #7, #8 and #9 merged on green CI; F-004 (Harness 14.9.0) and F-005 (full audit) closed. No audit due.
+Current work ledger, reviewed 21 December 2026 against main `6f8d85a`. Records only: #11, #12 and #13 merged on green CI; F-002 closed, F-001-T07 implemented (OIDC release.yml). F-001 waits on the owner deleting NPM_TOKEN after the first OIDC release.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 0.25 h owner across 1 open step of 1 feature. Generated from the task files.
+**Remaining effort:** 0 h across 1 open step of 1 feature. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,9 +17,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h owner | — | — | — | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-001-T07, release.yml publishes through npm trusted publishing (owner set the publisher 2026-12-21); after the first OIDC release the owner deletes the NPM_TOKEN secret (recorded in F-001-T07). PR #12.
+💻 **→** Next: F-001-T07, agent: the first release through npm trusted publishing must succeed (NPM_TOKEN deleted by the owner 2026-12-21, so no token fallback); check that run's publish log (`--loglevel verbose`, .github/workflows/release.yml:139) shows the OIDC publish, then close the step.
 
 | | |
 |---|---|
@@ -29,10 +29,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | releases | [🧑‍🔧](work/records/F-001.md) | PR #5 recorded; PR #11 records; PR #13 OIDC release.yml |
-| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0.25 h owner | 7 of 8 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0 h | Implemented; verification pending | releases | PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed |
+| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0 h | 7 of 8 completed | | |
 
 <details><summary>Done steps (7)</summary>
 
@@ -55,53 +55,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened; PR #4 closing sweep 2026-12-16 · F-001-T05: PR #5 recorded · F-001-T06: PR #5 recorded · F-001-T07: PR #5 recorded; PR #11 records; PR #13 OIDC release.yml · F-001-T08: PR #11 records. — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-### <a id="f-002"></a>[✨ F-002](#top)
-
-**Baseline audit and first token, architecture and skills reviews**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 0 h | — | — | — | — | — |
-
-💻 **→** Next: F-002-T02 closed 2026-12-21 (Dependabot security updates on, CodeQL default setup configured, first run https://github.com/voidbrain/blocks/actions/runs/50811527330); every F-002 step is closed. PR #13.
-
-| | |
-|---|---|
-| **Issue** | check:freshness reports every audit area due and the token, architecture and skills reviews missing: Blocks was created on 2026-12-14 with no audit; audit.enforce is off until a baseline exists. |
-| **Reproduce** | npm run check:freshness |
-| **Check** | A full baseline audit report and manifest under docs/audits, the three reviews under docs/reviews, audit.enforce turned on; check:freshness prints none of these warnings. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-002-t01"></a>F-002-T01 — Baseline full audit, the three reviews, and audit and coverage enforcement on | — | 0 h | Completed | PR #6 implements (queue X1K); PR #8 derived closing 2026-12-21 |
-| — | <a id="f-002-t02"></a>F-002-T02 — Dependabot security updates and code scanning on, as in Bricks (owner: repository settings) | — | 0 h | Completed | PR #6 recorded (audit finding 1); PR #13 closed |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-002.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-002-T01: PR #6 implements (queue X1K); PR #8 derived closing 2026-12-21 · F-002-T02: PR #6 recorded (audit finding 1); PR #13 closed. — |
+| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened; PR #4 closing sweep 2026-12-16 · F-001-T05: PR #5 recorded · F-001-T06: PR #5 recorded · F-001-T07: PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed · F-001-T08: PR #11 records. — |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |

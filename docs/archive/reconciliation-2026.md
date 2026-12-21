@@ -19,3 +19,9 @@ Reconciled to main after #4 (closing sweep), #5 (F-001-T05/T06 closed, web-push 
 Closing sweep #10, records only: #7, #8 and #9 merged on green CI; F-004 (Harness 14.9.0) and F-005 (full audit) closed. No audit due.
 
 Main CI green on every completed run since 2026-12-14 except 49363550618 (2026-12-14, the v14.2.1 adoption: a deterministic npm EINVALIDPURLTYPE error, fixed by a later commit, not a flake); scheduled Maintenance freshness green daily. Closed F-004 (F-004-T01) on #7: check-harness --strict matches v14.9.0 on main. Closed F-005 (F-005-T01) on #9: check:audits reports all eight areas fresh; its findings live under F-002-T02, F-001-T07 and F-001-T08 (owner).
+
+## 2026-12-21 — main `6f8d85a`
+
+Records only: #11, #12 and #13 merged on green CI; F-002 closed, F-001-T07 implemented (OIDC release.yml). F-001 waits on the owner deleting NPM_TOKEN after the first OIDC release.
+
+F-002-T02 closed on #13: Dependabot security updates enabled, CodeQL default setup configured, first run https://github.com/voidbrain/blocks/actions/runs/50811527330.
