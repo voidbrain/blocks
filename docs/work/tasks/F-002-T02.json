@@ -36,6 +36,10 @@
     {
       "pr": 6,
       "note": "recorded (audit finding 1)"
+    },
+    {
+      "pr": 13,
+      "note": "closed"
     }
   ],
   "areas": [
