@@ -4,11 +4,12 @@
   "parent": "F-001",
   "title": "Move publishing to npm trusted publishing and delete NPM_TOKEN",
   "goal": "After the first publish no stored token remains, as in Bricks.",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Owner, on npmjs.com: @voidbrain/web-push, Settings, Trusted publishing, GitHub Actions: user voidbrain, repository blocks, workflow release.yml, environment npm. Then the agent changes release.yml to OIDC without the token (a PR), the next release publishes, and the owner runs: gh secret delete NPM_TOKEN --repo voidbrain/blocks. Expected: ✓ Deleted Actions secret NPM_TOKEN from voidbrain/blocks",
     "2026-12-16: unblocked, since the first publish is done (F-001-T06 closed). It waits on the owner turning on npm trusted publishing for @voidbrain/web-push",
-    "2026-12-21: owner in chat \"done\": npm trusted publishing is set for @voidbrain/web-push (GitHub Actions, voidbrain/blocks, release.yml, environment npm), with Publish directly on and Manage dist-tags off; the agent part (release.yml to OIDC, then the owner deletes NPM_TOKEN) is ready"
+    "2026-12-21: owner in chat \"done\": npm trusted publishing is set for @voidbrain/web-push (GitHub Actions, voidbrain/blocks, release.yml, environment npm), with Publish directly on and Manage dist-tags off; the agent part (release.yml to OIDC, then the owner deletes NPM_TOKEN) is ready",
+    "2026-12-21, implemented: release.yml publishes through npm trusted publishing (id-token: write on the publish job, environment npm, --provenance kept, no NODE_AUTH_TOKEN, NPM_TOKEN or registry-url, pinned npm 11.21.3 >= 11.5.1); test/release-workflow.test.ts checks it. PR #PRNUM. Stays open until the next release publishes through OIDC; then the owner runs gh secret delete NPM_TOKEN --repo voidbrain/blocks"
   ],
   "dependsOn": [
     "F-001-T06"
@@ -30,8 +31,10 @@
     "size": "small",
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.5
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
   },
   "category": "owner-check",
   "prs": [
@@ -46,5 +49,6 @@
   ],
   "areas": [
     "releases"
-  ]
+  ],
+  "ownerLink": "docs/work/records/F-001.md"
 }

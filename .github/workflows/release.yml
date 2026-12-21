@@ -3,12 +3,13 @@ name: Release
 # Publishes one package to the public npm registry (F-001-T04), in Bricks' order (verify, check, build, publish).
 # Trigger: a pushed tag <name>@X.Y.Z only (for example web-push@0.1.0), never a pull request, a branch push or a manual
 # run. verify: the tag is on main and matches packages/<name>/package.json and a "## X.Y.Z" CHANGELOG entry. check: the
-# full CI workflow on the tagged commit. build: built and packed without publish rights. publish: the one job with the
-# npm token and `id-token: write` (provenance); it checks out no code and installs nothing but the pinned npm with
-# --ignore-scripts, so no package script runs while it holds the token.
-# Token: the repository secret NPM_TOKEN, set by the owner (F-001-T05). npm configures trusted publishing on an existing
-# package only, so the token publishes the first version; F-001-T07 moves this workflow to trusted publishing (OIDC, as
-# 🧱 Bricks does) and the owner deletes the secret. The `npm` environment is where the owner can require an approval.
+# full CI workflow on the tagged commit. build: built and packed without publish rights. publish: the one job with
+# `id-token: write`; it checks out no code and installs nothing but the pinned npm with --ignore-scripts, so no package
+# script runs while it holds the OIDC token.
+# No npm token: npm trusted publishing (OIDC, as 🧱 Bricks does; F-001-T07). npm trusts this workflow by its file name
+# (release.yml) and the `npm` environment, set by the owner on npmjs.com for @voidbrain/web-push. Renaming this file or
+# the environment breaks publishing until that setting is changed too. The `npm` environment is where the owner can
+# require an approval.
 on:
   push:
     tags: ['*@*']
@@ -112,14 +113,16 @@ jobs:
     environment: npm
     permissions:
       contents: read
-      id-token: write # provenance; only this job has it
+      id-token: write # npm trusted publishing (OIDC) and provenance; only this job has it
     steps:
+      # No `registry-url`: with it, setup-node writes an .npmrc with `_authToken=${NODE_AUTH_TOKEN}` and a placeholder
+      # token, so a failed OIDC exchange falls back to that token and ends in a misleading 404 (as in 🧱 Bricks).
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
-      - name: npm (pinned, --ignore-scripts)
+      # The runner's npm may predate trusted publishing (11.5.1); the pinned npm is newer.
+      - name: npm with trusted publishing (pinned, 11.5.1 or later, --ignore-scripts)
         run: |
           npm install --global --ignore-scripts npm@11.21.3
           npm --version
@@ -129,11 +132,8 @@ jobs:
           name: npm-package
           path: ${{ runner.temp }}/package
 
-      - name: Publish with provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish with trusted publishing and provenance
         run: |
           set -- "$RUNNER_TEMP"/package/*.tgz
           if [ "$#" -ne 1 ]; then echo "::error::Expected one tarball, found $#"; exit 1; fi
-          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "::error::The NPM_TOKEN secret is not set (F-001-T05): nothing is published."; exit 1; fi
-          npm publish "$1" --provenance --access public --ignore-scripts
+          npm publish "$1" --provenance --access public --ignore-scripts --loglevel verbose

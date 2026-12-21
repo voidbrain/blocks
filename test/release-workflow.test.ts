@@ -30,14 +30,25 @@ test('verify checks the tag shape, main, the package version and the changelog',
     assert.ok(!re.test(bad), bad);
 });
 
-test('publish needs every other job, and only publish holds the token and id-token: write', () => {
+test('publish needs every other job, and only publish holds id-token: write', () => {
   assert.match(jobs.publish!, /needs: \[verify, check, build\]/);
   assert.match(jobs.check!, /uses: \.\/\.github\/workflows\/ci\.yml/);
-  for (const [name, block] of Object.entries(jobs)) {
-    const holds = /secrets\.NPM_TOKEN|id-token: write/.test(block);
-    assert.equal(holds, name === 'publish', name);
-  }
+  for (const [name, block] of Object.entries(jobs))
+    assert.equal(/id-token: write/.test(block), name === 'publish', name);
   assert.match(jobs.publish!, /environment: npm/);
+});
+
+// F-001-T07: npm trusted publishing (OIDC) replaced the NPM_TOKEN secret (requirement changed on purpose).
+test('publish uses npm trusted publishing: no stored token, no registry-url, npm 11.5.1 or later', () => {
+  assert.doesNotMatch(text, /NPM_TOKEN|NODE_AUTH_TOKEN:|registry-url:/);
+  const [major, minor, patch] = /npm install --global --ignore-scripts npm@(\d+)\.(\d+)\.(\d+)/
+    .exec(jobs.publish!)!
+    .slice(1)
+    .map(Number) as [number, number, number];
+  assert.ok(
+    major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1))),
+    `npm ${major}.${minor}.${patch}`,
+  );
 });
 
 test('publish checks out no code and runs no package script', () => {
