@@ -4,9 +4,10 @@
   "parent": "F-002",
   "title": "Dependabot security updates and code scanning on, as in Bricks (owner: repository settings)",
   "goal": "Blocks reports vulnerable dependencies and code-scanning alerts, as 🧱 Bricks does.",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "Audit 2026-12-16 finding 1: gh api repos/voidbrain/blocks --jq .security_and_analysis.dependabot_security_updates.status prints disabled and gh api repos/voidbrain/blocks/code-scanning/alerts answers \"no analysis found\"; Bricks has both. The owner turns on, at https://github.com/voidbrain/blocks/settings/security_analysis, Dependabot alerts, Dependabot security updates and CodeQL default setup. Expected: the first command prints enabled, and gh api 'repos/voidbrain/blocks/code-scanning/analyses?per_page=1' --jq length prints 1"
+    "Audit 2026-12-16 finding 1: gh api repos/voidbrain/blocks --jq .security_and_analysis.dependabot_security_updates.status prints disabled and gh api repos/voidbrain/blocks/code-scanning/alerts answers \"no analysis found\"; Bricks has both. The owner turns on, at https://github.com/voidbrain/blocks/settings/security_analysis, Dependabot alerts, Dependabot security updates and CodeQL default setup. Expected: the first command prints enabled, and gh api 'repos/voidbrain/blocks/code-scanning/analyses?per_page=1' --jq length prints 1",
+    "2026-12-21, closed: owner turned on Dependabot security updates and CodeQL default setup. gh api repos/voidbrain/blocks --jq .security_and_analysis.dependabot_security_updates.status prints enabled; gh api repos/voidbrain/blocks/code-scanning/default-setup --jq .state prints configured; gh api 'repos/voidbrain/blocks/code-scanning/analyses?per_page=1' --jq length prints 1. First CodeQL Setup run succeeded 2026-12-21: https://github.com/voidbrain/blocks/actions/runs/50811527330"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,15 +26,20 @@
   "effort": {
     "size": "small",
     "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-12-16. Not a measurement.",
-    "reviewed": "2026-12-16",
-    "agentHours": 0.25
+    "basis": "Estimated 2026-12-16. Not a measurement. No actual: owner settings change, time not recorded.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
+    "ownerHours": 0
   },
   "category": "owner-check",
   "prs": [
     {
       "pr": 6,
       "note": "recorded (audit finding 1)"
+    },
+    {
+      "pr": 13,
+      "note": "closed"
     }
   ],
   "areas": [
