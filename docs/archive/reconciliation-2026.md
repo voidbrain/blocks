@@ -25,3 +25,9 @@ Main CI green on every completed run since 2026-12-14 except 49363550618 (2026-1
 Records only: #11, #12 and #13 merged on green CI; F-002 closed, F-001-T07 implemented (OIDC release.yml). F-001 waits on the owner deleting NPM_TOKEN after the first OIDC release.
 
 F-002-T02 closed on #13: Dependabot security updates enabled, CodeQL default setup configured, first run https://github.com/voidbrain/blocks/actions/runs/50811527330.
+
+## 2026-12-22 — main `1e57337`
+
+Closing sweep #16, records only: #14 merged on green CI (F-002 closed, NPM_TOKEN deleted by the owner); no step closed.
+
+Kept implemented: F-001-T07, until the first release through npm trusted publishing succeeds; none has run since 2026-12-14. No audit due; Harness 14.11.0 is out, not reconciled in this records PR.
