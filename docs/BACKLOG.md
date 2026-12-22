@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 0.5 h across 2 open steps of 2 features. Generated from the task files.
+**Remaining effort:** 1 h across 3 open steps of 3 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -63,15 +63,53 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
+### <a id="f-007"></a>[✨ F-007](#top)
+
+**Reconcile 🦺 Harness 14.9.0 to 14.13.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | [F-006-T01](#f-006-t01) | 🤖 | — | — |
+
+💻 **→** Next: F-007-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. Blocks is on 14.9.0. |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.9.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-007-t01"></a>F-007-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-006-T01](#f-006-t01) | maintenance |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-007.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#17](https://github.com/voidbrain/blocks/pull/17) |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
 ### <a id="f-006"></a>[✨ F-006](#top)
 
 **A PR that changes only records skips the heavy CI steps**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | `project-harness:F-164-T01` | — | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | [F-007-T01](#f-007-t01), `project-harness:F-164-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-006-T01 — A PR that changes only records skips the heavy CI steps (Planned).
+💻 **→** Next: F-006-T01 — A PR that changes only records skips the heavy CI steps (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -83,7 +121,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-006-t01"></a>F-006-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 0.5 h | Planned | `project-harness:F-164-T01` | — | maintenance |
+| 🟢 Small | <a id="f-006-t01"></a>F-006-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 0.5 h | Implemented; verification pending | `project-harness:F-164-T01`, [F-007-T01](#f-007-t01) | — | maintenance |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | | |
 
 <details>
@@ -93,7 +131,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#15](https://github.com/voidbrain/blocks/pull/15) |
+| PR / evidence | [#15](https://github.com/voidbrain/blocks/pull/15); [#17](https://github.com/voidbrain/blocks/pull/17) |
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
