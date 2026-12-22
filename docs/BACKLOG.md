@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 1 h across 3 open steps of 3 features. Generated from the task files.
+**Remaining effort:** 1.25 h across 4 open steps of 3 features and 1 other record. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -94,6 +94,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | [#17](https://github.com/voidbrain/blocks/pull/17) |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+### <a id="b-001"></a>[🐞 B-001](#top)
+
+**README names the harness release by link, not by number**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-001-T01 — README names the harness release by link, not by number (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | README.md says project-harness 14.9.0; .harness.json has 14.13.0. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23). |
+| **Check** | README links .harness.json and names no harness version. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-001-t01"></a>B-001-T01 — README names the harness release by link, not by number | — | 0 h | 0.25 h | Implemented; verification pending | maintenance |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-001.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#18](https://github.com/voidbrain/blocks/pull/18) |
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
