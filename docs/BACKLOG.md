@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 0 h across 1 open step of 1 feature. Generated from the task files.
+**Remaining effort:** 0.5 h across 2 open steps of 2 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -59,6 +59,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+### <a id="f-006"></a>[✨ F-006](#top)
+
+**A PR that changes only records skips the heavy CI steps**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | `project-harness:F-164-T01` | — | ⏳ | — | — |
+
+💻 **→** Next: F-006-T01 — A PR that changes only records skips the heavy CI steps (Planned).
+
+| | |
+|---|---|
+| **Issue** | CI runs every step on every PR (0.5 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
+| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
+| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-006-t01"></a>F-006-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 0.5 h | Planned | `project-harness:F-164-T01` | — | maintenance |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-006.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#15](https://github.com/voidbrain/blocks/pull/15) |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 
