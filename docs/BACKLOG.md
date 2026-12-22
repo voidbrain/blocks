@@ -1,6 +1,6 @@
 # Blocks backlog
 
-Current work ledger, reviewed 21 December 2026 against main `6f8d85a`. Records only: #11, #12 and #13 merged on green CI; F-002 closed, F-001-T07 implemented (OIDC release.yml). F-001 waits on the owner deleting NPM_TOKEN after the first OIDC release.
+Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing sweep #16, records only: #14 merged on green CI (F-002 closed, NPM_TOKEN deleted by the owner); no step closed.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
@@ -31,7 +31,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0 h | Implemented; verification pending | releases | PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed |
+| 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0 h | Implemented; verification pending | releases | PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed; PR #16 closing sweep 2026-12-22 |
 | 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0 h | 7 of 8 completed | | |
 
 <details><summary>Done steps (7)</summary>
@@ -55,7 +55,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened; PR #4 closing sweep 2026-12-16 · F-001-T05: PR #5 recorded · F-001-T06: PR #5 recorded · F-001-T07: PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed · F-001-T08: PR #11 records. — |
+| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened; PR #4 closing sweep 2026-12-16 · F-001-T05: PR #5 recorded · F-001-T06: PR #5 recorded · F-001-T07: PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed; PR #16 closing sweep 2026-12-22 · F-001-T08: PR #11 records. — |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
