@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "F-001-T09",
+  "parent": "F-001",
+  "title": "Agent rules no longer mention the deleted npm token",
+  "goal": "The release rules describe publishing as it is",
+  "status": "planned",
+  "acceptance": [
+    "AGENTS.md's Releases row and docs/agents/areas.md (\"Releases\") say that no npm token exists since 2026-12-21, instead of naming one the owner still has to delete; the rest of the release rules stays"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
