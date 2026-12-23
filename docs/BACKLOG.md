@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 1.75 h across 5 open steps of 3 features and 1 other record. Generated from the task files.
+**Remaining effort:** 2 h across 5 open steps of 3 features and 1 other record. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,7 +17,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-001-T07, agent: the first release through npm trusted publishing must succeed (NPM_TOKEN deleted by the owner 2026-12-21, so no token fallback); check that run's publish log (`--loglevel verbose`, .github/workflows/release.yml:139) shows the OIDC publish, then close the step.
 
@@ -31,8 +31,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0 h | Implemented; verification pending | releases | PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed; PR #16 closing sweep 2026-12-22 |
-| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0 h | 7 of 8 completed | | |
+| 🟢 Small | <a id="f-001-t07"></a>F-001-T07 — Move publishing to npm trusted publishing and delete NPM&#95;TOKEN | — | 0 h | 0.25 h | Implemented; verification pending | releases | PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed; PR #16 closing sweep 2026-12-22 |
+| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0.25 h | 7 of 8 completed | | |
 
 <details><summary>Done steps (7)</summary>
 
@@ -55,7 +55,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened; PR #4 closing sweep 2026-12-16 · F-001-T05: PR #5 recorded · F-001-T06: PR #5 recorded · F-001-T07: PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed; PR #16 closing sweep 2026-12-22 · F-001-T08: PR #11 records. — |
+| PR / evidence | Steps: F-001-T01: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T02: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T03: PR #1 opened; PR #3 derived closing 2026-12-16 · F-001-T04: PR #1 opened; PR #4 closing sweep 2026-12-16 · F-001-T05: PR #5 recorded · F-001-T06: PR #5 recorded · F-001-T07: PR #5 recorded; PR #11 records; PR #13 OIDC release.yml; PR #14 records: owner deleted NPM&#95;TOKEN 2026-12-21, F-002 closed; PR #16 closing sweep 2026-12-22 · F-001-T08: PR #11 records. [#20](https://github.com/voidbrain/blocks/pull/20) |
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
