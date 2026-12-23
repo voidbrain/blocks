@@ -10,7 +10,9 @@
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "AGENTS.md",
+    "contract:agents-md",
+    "docs/agents/areas.md"
   ],
   "capabilities": [
     "bounded-edit"
