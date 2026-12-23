@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 1.25 h across 4 open steps of 3 features and 1 other record. Generated from the task files.
+**Remaining effort:** 1.75 h across 5 open steps of 3 features and 1 other record. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -69,7 +69,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | [F-006-T01](#f-006-t01) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | [F-006-T01](#f-006-t01) | 🤖 | — | — |
 
 💻 **→** Next: F-007-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
 
@@ -84,7 +84,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-007-t01"></a>F-007-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-006-T01](#f-006-t01) | maintenance |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | | |
+| 🟢 Small | <a id="f-007-t02"></a>F-007-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | — | — | maintenance |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 1 h | 0 of 2 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -93,10 +94,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#17](https://github.com/voidbrain/blocks/pull/17) |
+| PR / evidence | [#17](https://github.com/voidbrain/blocks/pull/17); [#19](https://github.com/voidbrain/blocks/pull/19) |
 | Opened | 2026-12-22 |
 | Verification | Pending |
-| Reviewed | 2026-12-22 |
+| Reviewed | 2026-12-23 |
 
 </details>
 
