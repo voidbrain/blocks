@@ -33,7 +33,12 @@
     "agentHours": 0
   },
   "category": "docs",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 22,
+      "note": "opened by NERV from coding/f-001-t09-49318c6a"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
