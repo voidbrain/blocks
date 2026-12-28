@@ -98,7 +98,7 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 | Area | Covers |
 |---|---|
 | Packages | Package layout, public API, versions and consumers |
-| Releases | Tags, the release workflow and the npm token |
+| Releases | Tags and the release workflow (no npm token exists since 2026-12-21) |
 
 ## Privacy
 
