@@ -37,5 +37,11 @@
   "category": "code",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 24,
+      "note": "built"
+    }
   ]
 }
