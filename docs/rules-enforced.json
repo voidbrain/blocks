@@ -93,5 +93,11 @@
   "without": {
     "c63a033c": "Blocks has no user interface",
     "31e3ebe1": "Blocks has no user interface: it holds server-side logic only"
+  },
+  "procedures": {
+    "60540a09": {
+      "by": "text",
+      "why": "says where the rules stand"
+    }
   }
 }
