@@ -33,7 +33,7 @@ function problems(root: string, dir: string): string[] {
   const sources = existsSync(at('src')) ? readdirSync(at('src')) : [];
   for (const f of sources)
     for (const [, from] of read(`src/${f}`).matchAll(
-      /(?:^(?:import|export)\b[^'"=;]*|\bimport\s*\(\s*)['"]([^'"]+)['"]/gm,
+      /(?:^(?:import|export)\b[^'"=;]*\bfrom\s*|^import\s*|\bimport\s*\(\s*)['"]([^'"]+)['"]/gm,
     ))
       if (!/^(node:|\.{1,2}\/)/.test(from!)) out.push(`${f} imports ${from}`);
   return out;

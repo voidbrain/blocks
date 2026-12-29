@@ -2,13 +2,14 @@
   "version": 1,
   "id": "F-007-T03",
   "parent": "F-007",
-  "title": "Harness 17.0.0: every rule has something behind it, and every check is on",
+  "title": "Harness 14.14.0 to 17.0.1: a package's own rules are checked, and no check is off",
   "goal": "Blocks is on the same harness as every other project, with no open rule and no check off",
   "status": "implemented",
   "acceptance": [
-    "check-harness matches v17.0.0; docs/rules-enforced.json has no open rule; check:private, check:unused, check:switches and check:source-sizes pass and run in CI",
+    "check-harness matches v17.0.1; docs/rules-enforced.json has no open rule; check:private, check:unused, check:switches and check:source-sizes pass and run in CI",
     "The rules for a package are checked: Test: test/packages.test.ts",
-    "Owner 2026-12-29: \"update harness, roll all projects\". Blocks had been left out of the first ten."
+    "Owner 2026-12-29: \"update harness, roll all projects\". Blocks had been left out of the first ten.",
+    "The full audit that was due since 27 December is done: docs/audits/2026-12-29-full.md"
   ],
   "dependsOn": [],
   "resources": [
