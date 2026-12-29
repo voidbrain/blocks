@@ -43,6 +43,10 @@
     {
       "pr": 24,
       "note": "built"
+    },
+    {
+      "pr": 25,
+      "note": "derived closing 2026-12-30"
     }
   ]
 }
