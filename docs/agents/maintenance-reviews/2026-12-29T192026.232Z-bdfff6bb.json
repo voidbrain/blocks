@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T19:20:26.232Z",
+  "inputs": {
+    "AGENTS.md": "2f623f9be57e6ab987df1afc7fed5d943dca27b76aaec6102a10f7f21033067c",
+    "docs/agents/architecture-review.md": "fc87eb0c091f73913a1badb80682e3fe8ecb80bdff68ff21fe6bc725cc0fb78b",
+    "docs/agents/areas.md": "15458ae2fa4d35961ba0453f588916950a28a4fa0e9b0a2dfff2a7b3874d286e",
+    "docs/agents/audit-outputs.md": "99a0fa091ab26db1ae3613a7a1f9e015b6009a01eb72b12a8ba896c91e452105",
+    "docs/agents/audit.md": "60f2dbbe1b26a516a81fb26b81494ee78b2bd00fcfdda408d39636d161775f10",
+    "docs/agents/maintenance.md": "d1b5356ce8c755179b6f9b0c683f207cd66a18df02923750ee1fededf4cf8597",
+    "docs/agents/parallel-work.md": "745382baf07a6cdfe4f2f4fea4e22bb18ff2c4cd1bc344b6208a04f1fbf2910c",
+    "docs/agents/procedures.md": "ca2c1ec7bd19824ce43c34671980c84e1b6e8ab9818f269a7cea73effbfc2bd1",
+    "docs/agents/skills.md": "e64653e78f33a4ba1ba179489237c87e1a1b67face9de6546c3271382906954b",
+    "docs/agents/solution-profile.md": "7ca30ed1b6958c083e571ea26e405b764fdb4683fb13c6399c070ea0526da752",
+    "docs/agents/work-usage.md": "b5c25c6dcaed0a03fc9cc896a167a9014c3ea040d82db744df549ef87a05051e",
+    "tools/task-claims.mjs": "96900bca83d0975d1141232dc676103b64316d2408de46a0547cf4d88edb03de",
+    "tools/work-items.mjs": "fa0d16e69766991ad9c8127a33d5246c2fb565854d988e4297885025f5037f0e",
+    "tools/work-usage.mjs": "c689eb6489dc812230372e390b1a827689f530976ccce2480ae6a2776ae611a8"
+  },
+  "measurements": {
+    "samples": 0,
+    "latestAt": null,
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": ".harness.json",
+      "evidence": "Harness 17.0.0 (project-harness F-173): what a session reads has a limit, area pages have answers, and a looser check is refused"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-29T19:33:15.000Z",
+  "baseline": "02ab5f04c258a15c467f210577e271de451f3e9b",
+  "report": "docs/audits/2026-12-29-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: The five source files read in full (encrypt, send, subject, vapid, index); none changed since the audit of 2026-12-20 (git diff 3aaf9bb..HEAD -- packages is empty); typecheck, lint and check:unused clean",
+      "limits": "One reader; no fuzzing"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: Read against RFC 8291 and RFC 8292: subject check before signing, key and nonce derivation, one 4096-byte record, expiry of 24 hours at most, 404 and 410 as expired, a bounded and printable reason",
+      "limits": "No live push service was called; what NERV and Grover do with the result was not read"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: 35 tests pass, none skipped; lines 98.43 %, branches 94.94 %. New: test/packages.test.ts checks every package's name, changelog, files and imports, and that check:pack refuses a wrong tarball, each with an example that breaks the rule",
+      "limits": "Unit tests only; delivery to a real device is the consumers' check"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: Root README, package README and CHANGELOG match the exports, defaults and limits in the code; README checked: the harness release is named by a link, no typed version",
+      "limits": "None"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: 17.0.1: 38 rules, 22 with a check, 14 for judgement, 2 explanations, 0 open; every copied file is the template's; no check is off",
+      "limits": "The release was 14.14.0 until this change: Blocks was left out of the first rollout of 15 to 17"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: Read on GitHub: secret scanning with push protection, Dependabot alerts and updates and CodeQL are on, 0 open alerts; main needs its check, for administrators too; npm audit 0; no publishing token exists",
+      "limits": "No penetration test; the earlier review of the encryption (F-001-T03) is relied on, not repeated"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: Version 0.1.0 is the published one and NERV and Grover pin it; the release workflow's rules pass their tests; build and check:pack pass (14 files). Maintenance freshness failed on 28 and 29 December only because this audit was due",
+      "limits": "Publishing without a stored token has not run yet: the next release is its first (F-001-T07)"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-full.md: Every active step read: F-001-T07 waits for the next release; B-001-T01, F-001-T09, F-006-T01, F-007-T01 and F-007-T02 are built and wait for a check by someone else; no duplicate",
+      "limits": "Nothing was closed by this audit"
+    }
+  },
+  "findings": [
+    {
+      "id": "blocks-2026-12-29-1",
+      "text": "The rules for a package in AGENTS.md and the area notes had no check of their own; test/packages.test.ts checks them now (F-007-T03)",
+      "evidence": "test/packages.test.ts"
+    },
+    {
+      "id": "blocks-2026-12-29-2",
+      "text": "Blocks was three major releases behind the harness and in no rollout list; the coordinator's audit:count now names a project that is behind (coordinator:F-067-T12)",
+      "evidence": ".harness.json"
+    }
+  ]
+}
