@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "open": 0,
+  "rules": {
+    "ab880615": {
+      "rule": "A package ships compiled JavaScript and `.d.ts` files from `dist/` (Node refuses",
+      "by": "check",
+      "check": "check:pack",
+      "proof": "test/packages.test.ts"
+    },
+    "271bbf70": {
+      "rule": "Blocks has no UI. Error messages, README and API docs follow the voice in [docs/",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request: the voice of an error message or a page"
+    },
+    "19edddf8": {
+      "rule": "**A package**: a record first; `packages/<name>/` with `package.json` (`@voidbra",
+      "by": "check",
+      "check": "test/packages.test.ts",
+      "proof": "test/packages.test.ts"
+    },
+    "6fb5360a": {
+      "rule": "**A release**: bump `packages/<name>/package.json` and its `CHANGELOG.md` in a P",
+      "by": "check",
+      "check": "test/release-workflow.test.ts",
+      "proof": "test/release-workflow.test.ts",
+      "note": "the tag must equal the version and a changelog entry, and the npm environment waits for the owner"
+    },
+    "5f1ad536": {
+      "rule": "A security-relevant change (crypto, signing, input validation) gets a fresh-cont",
+      "by": "judgement",
+      "who": "the design reviewer in a fresh context; whether a change touches security needs a person or a reviewer"
+    },
+    "ee451502": {
+      "rule": "A consumer passes its own VAPID subject: an https URL or `mailto:` with a real d",
+      "by": "check",
+      "check": "packages/web-push/test/vapid.test.ts",
+      "proof": "packages/web-push/test/vapid.test.ts"
+    },
+    "169fca04": {
+      "rule": "One package per domain under `packages/<name>/`, published as `@voidbrain/<name>",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request: whether two projects import the code is read in their repositories"
+    },
+    "a85a27ac": {
+      "rule": "A package holds the shared half only. For `@voidbrain/web-push`: VAPID keys and ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request; the public API itself is fixed by packages/web-push/test/send.test.ts"
+    },
+    "b6a3b249": {
+      "rule": "Node built-ins only (`node:crypto`, `fetch`); a runtime dependency needs a recor",
+      "by": "check",
+      "check": "test/packages.test.ts",
+      "proof": "test/packages.test.ts"
+    },
+    "eebd7e55": {
+      "rule": "`src/index.ts` is the public API; anything not exported there is internal and ma",
+      "by": "check",
+      "check": "packages/web-push/test/send.test.ts",
+      "proof": "packages/web-push/test/send.test.ts",
+      "note": "the test names the five functions of the public API"
+    },
+    "00a43961": {
+      "rule": "Inputs from outside (subscription keys, subject, endpoint) are checked and refus",
+      "by": "check",
+      "check": "packages/web-push/test/send.test.ts",
+      "proof": "packages/web-push/test/send.test.ts"
+    },
+    "40689bfb": {
+      "rule": "Consumers: 𖣂 NERV and Grover (`@voidbrain/web-push`). They pin an exact version",
+      "by": "text",
+      "why": "says who uses the package and how they take a new version; their own repositories pin it"
+    },
+    "d0b9c335": {
+      "rule": "`.github/workflows/release.yml` runs only on a pushed tag `<name>@x.y.z` (for ex",
+      "by": "check",
+      "check": "test/release-workflow.test.ts",
+      "proof": "test/release-workflow.test.ts"
+    },
+    "7ebdbcba": {
+      "rule": "Publishing uses npm trusted publishing (OIDC, as 🧱 Bricks does; F-001-T07): npm",
+      "by": "check",
+      "check": "test/release-workflow.test.ts",
+      "proof": "test/release-workflow.test.ts"
+    },
+    "6ff8ba72": {
+      "rule": "The agent prepares the version bump and changelog in a PR; the owner pushes the ",
+      "by": "text",
+      "why": "says who does which part of a release; only the owner can approve the npm environment"
+    }
+  },
+  "note": "Survey of 2026-12-29: no rule was outdated, so none was removed. The rules for a package had no check of their own; test/packages.test.ts now refuses a breach.",
+  "without": {
+    "c63a033c": "Blocks has no user interface",
+    "31e3ebe1": "Blocks has no user interface: it holds server-side logic only"
+  }
+}
