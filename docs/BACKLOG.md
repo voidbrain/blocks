@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 3 h across 8 open steps of 3 features and 1 other record. Generated from the task files.
+**Remaining effort:** 2 h across 7 open steps of 3 features and 1 other record. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -70,7 +70,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | [F-006-T01](#f-006-t01) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | [F-006-T01](#f-006-t01) | 🤖 | — | — |
 
 💻 **→** Next: F-007-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
 
@@ -87,8 +87,15 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-007-t01"></a>F-007-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-006-T01](#f-006-t01) | maintenance | — |
 | 🟢 Small | <a id="f-007-t02"></a>F-007-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | — | — | maintenance | — |
 | 🟢 Small | <a id="f-007-t03"></a>F-007-T03 — Harness 14.14.0 to 17.0.1: a package's own rules are checked, and no check is off | — | 0 h | 0 h | Implemented; verification pending | — | — | maintenance | PR #23 built |
-| 🟢 Small | <a id="f-007-t04"></a>F-007-T04 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | 1 h | Implemented; verification pending | — | — | maintenance | PR #24 built |
-| 🟡 Medium | **Total** | — | 0 h (0 of 4 steps recorded) | 2 h | 0 of 4 completed | | | | |
+| 🟢 Small | **Total** | — | 0 h (0 of 4 steps recorded) | 1 h | 1 of 4 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-007-t04"></a>F-007-T04 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #24 built; PR #25 derived closing 2026-12-30 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -97,7 +104,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-007-T03: PR #23 built · F-007-T04: PR #24 built. [#17](https://github.com/voidbrain/blocks/pull/17); [#19](https://github.com/voidbrain/blocks/pull/19) |
+| PR / evidence | Steps: F-007-T03: PR #23 built · F-007-T04: PR #24 built; PR #25 derived closing 2026-12-30. [#17](https://github.com/voidbrain/blocks/pull/17); [#19](https://github.com/voidbrain/blocks/pull/19) |
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-29 |
