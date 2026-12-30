@@ -12,7 +12,8 @@
     "2026-12-21, implemented: release.yml publishes through npm trusted publishing (id-token: write on the publish job, environment npm, --provenance kept, no NODE_AUTH_TOKEN, NPM_TOKEN or registry-url, pinned npm 11.21.3 >= 11.5.1); test/release-workflow.test.ts checks it. PR #13. Stays open until the next release publishes through OIDC; then the owner runs gh secret delete NPM_TOKEN --repo voidbrain/blocks",
     "2026-12-21: owner in chat \"Deleted Actions secret NPM_TOKEN from voidbrain/blocks\", before the first OIDC release; gh secret list -R voidbrain/blocks lists no secret. Owner part done. Remaining (agent): the first release publishes through OIDC with a successful run, its publish log (--loglevel verbose, release.yml:139) checked; there is no token to fall back on",
     "2026-12-22, kept implemented (closing sweep): release.yml publishes through OIDC on main (#13, CI green); missing: its first release. The only release run is web-push@0.1.0 of 2026-12-14, before the change, and npm still has 0.1.0 as the newest version; no release is planned yet",
-    "2026-12-23 (owner-step check): the owner's part is done (2026-12-21); what is left is an agent's: check the first release that publishes through OIDC"
+    "2026-12-23 (owner-step check): the owner's part is done (2026-12-21); what is left is an agent's: check the first release that publishes through OIDC",
+    "2026-12-30, read on main by a reader who did not build it, stays implemented. Missing: the first release through npm trusted publishing: npm still has 0.1.0, published on 2026-12-14 before the change. The owner has done his part (2026-12-21); an agent reads the publish log of the next release"
   ],
   "dependsOn": [
     "F-001-T06"
@@ -34,7 +35,7 @@
     "size": "small",
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
+    "reviewed": "2026-12-30",
     "agentHours": 0.25
   },
   "category": "code",
@@ -58,6 +59,10 @@
     {
       "pr": 16,
       "note": "closing sweep 2026-12-22"
+    },
+    {
+      "pr": 26,
+      "note": "read on main"
     }
   ],
   "areas": [
