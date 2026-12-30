@@ -4,10 +4,11 @@
   "parent": "F-007",
   "title": "Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit",
   "goal": "Blocks's sweep and lander never remove the only name of a commit, and a landing is written into its steps",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "check-harness --strict matches v14.14.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green",
-    "2026-12-23, implemented: 14.13.0 -> 14.14.0; check-harness --strict matches v14.14.0. 10 copied files byte for byte; 5 adapted pages carry the template diff: docs/archive/README.md, closure.md, ledger-header.md, records-json.md, records.md. They had no project text, so they equal the template. .harness.json: version"
+    "2026-12-23, implemented: 14.13.0 -> 14.14.0; check-harness --strict matches v14.14.0. 10 copied files byte for byte; 5 adapted pages carry the template diff: docs/archive/README.md, closure.md, ledger-header.md, records-json.md, records.md. They had no project text, so they equal the template. .harness.json: version",
+    "2026-12-30, read on main by a reader who did not build it, closed: .harness.json has moved on to 18.0.1, which holds 14.14.0; check:rules passes on main today"
   ],
   "dependsOn": [],
   "resources": [
@@ -41,13 +42,18 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed, from the NERV reconcile. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 0.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed, from the NERV reconcile. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 26,
+      "note": "read on main"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
