@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 0.5 h across 2 open steps of 2 features. Generated from the task files.
+**Remaining effort:** 0.5 h across 3 open steps of 2 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -85,7 +85,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-007-t05"></a>F-007-T05 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #27 built |
-| 🟢 Small | **Total** | — | 0 h (0 of 5 steps recorded) | 0.25 h | 4 of 5 completed | | |
+| 🟢 Small | <a id="f-007-t06"></a>F-007-T06 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #29 built |
+| 🟢 Small | **Total** | — | 0 h (0 of 6 steps recorded) | 0.25 h | 4 of 6 completed | | |
 
 <details><summary>Done steps (4)</summary>
 
@@ -105,7 +106,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-007-T01: PR #26 read on main · F-007-T02: PR #26 read on main · F-007-T03: PR #23 built; PR #26 read on main · F-007-T04: PR #24 built; PR #25 derived closing 2026-12-30 · F-007-T05: PR #27 built. [#17](https://github.com/voidbrain/blocks/pull/17); [#19](https://github.com/voidbrain/blocks/pull/19) |
+| PR / evidence | Steps: F-007-T01: PR #26 read on main · F-007-T02: PR #26 read on main · F-007-T03: PR #23 built; PR #26 read on main · F-007-T04: PR #24 built; PR #25 derived closing 2026-12-30 · F-007-T05: PR #27 built · F-007-T06: PR #29 built. [#17](https://github.com/voidbrain/blocks/pull/17); [#19](https://github.com/voidbrain/blocks/pull/19) |
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-29 |
