@@ -113,6 +113,7 @@ jobs:
           npm run check:overlap
           npm run check:pr-record
           npm run check:conflict-markers
+          npm run check:fast-parts
           npm run check:archive-recap
           npm run check:dependencies
           npm run check:queue
