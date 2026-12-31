@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1e57337`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 0.5 h across 4 open steps of 2 features. Generated from the task files.
+**Remaining effort:** 0.25 h across 1 open step of 1 feature. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -70,9 +70,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-007-T05 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -82,14 +82,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-007-t05"></a>F-007-T05 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #27 built |
-| 🟢 Small | <a id="f-007-t06"></a>F-007-T06 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #29 built |
-| 🟢 Small | <a id="f-007-t07"></a>F-007-T07 — Harness 18.6.0: every pull request says what it repairs, check:fast is complete, and the tests run once a week on another day | — | 0 h | 0 h | Implemented; verification pending | maintenance | — |
-| 🟢 Small | **Total** | — | 0 h (0 of 7 steps recorded) | 0.25 h | 4 of 7 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 7 steps recorded) | 0 h | 7 of 7 completed | |
 
-<details><summary>Done steps (4)</summary>
+<details><summary>Done steps (7)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -97,6 +94,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | — | <a id="f-007-t02"></a>F-007-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | Completed | PR #26 read on main |
 | — | <a id="f-007-t03"></a>F-007-T03 — Harness 14.14.0 to 17.0.1: a package's own rules are checked, and no check is off | — | 0 h | Completed | PR #23 built; PR #26 read on main |
 | — | <a id="f-007-t04"></a>F-007-T04 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #24 built; PR #25 derived closing 2026-12-30 |
+| — | <a id="f-007-t05"></a>F-007-T05 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | Completed | PR #27 built; PR #31 read on main |
+| — | <a id="f-007-t06"></a>F-007-T06 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | Completed | PR #29 built; PR #31 read on main |
+| — | <a id="f-007-t07"></a>F-007-T07 — Harness 18.6.0: every pull request says what it repairs, check:fast is complete, and the tests run once a week on another day | — | 0 h | Completed | PR #31 read on main |
 
 </details>
 
@@ -107,7 +107,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-007-T01: PR #26 read on main · F-007-T02: PR #26 read on main · F-007-T03: PR #23 built; PR #26 read on main · F-007-T04: PR #24 built; PR #25 derived closing 2026-12-30 · F-007-T05: PR #27 built · F-007-T06: PR #29 built. [#17](https://github.com/voidbrain/blocks/pull/17); [#19](https://github.com/voidbrain/blocks/pull/19); [#30](https://github.com/voidbrain/blocks/pull/30) |
+| PR / evidence | Steps: F-007-T01: PR #26 read on main · F-007-T02: PR #26 read on main · F-007-T03: PR #23 built; PR #26 read on main · F-007-T04: PR #24 built; PR #25 derived closing 2026-12-30 · F-007-T05: PR #27 built; PR #31 read on main · F-007-T06: PR #29 built; PR #31 read on main · F-007-T07: PR #31 read on main. [#17](https://github.com/voidbrain/blocks/pull/17); [#19](https://github.com/voidbrain/blocks/pull/19); [#30](https://github.com/voidbrain/blocks/pull/30) |
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-31 |
