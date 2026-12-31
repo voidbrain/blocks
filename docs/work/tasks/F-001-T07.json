@@ -13,7 +13,8 @@
     "2026-12-21: owner in chat \"Deleted Actions secret NPM_TOKEN from voidbrain/blocks\", before the first OIDC release; gh secret list -R voidbrain/blocks lists no secret. Owner part done. Remaining (agent): the first release publishes through OIDC with a successful run, its publish log (--loglevel verbose, release.yml:139) checked; there is no token to fall back on",
     "2026-12-22, kept implemented (closing sweep): release.yml publishes through OIDC on main (#13, CI green); missing: its first release. The only release run is web-push@0.1.0 of 2026-12-14, before the change, and npm still has 0.1.0 as the newest version; no release is planned yet",
     "2026-12-23 (owner-step check): the owner's part is done (2026-12-21); what is left is an agent's: check the first release that publishes through OIDC",
-    "2026-12-30, read on main by a reader who did not build it, stays implemented. Missing: the first release through npm trusted publishing: npm still has 0.1.0, published on 2026-12-14 before the change. The owner has done his part (2026-12-21); an agent reads the publish log of the next release"
+    "2026-12-30, read on main by a reader who did not build it, stays implemented. Missing: the first release through npm trusted publishing: npm still has 0.1.0, published on 2026-12-14 before the change. The owner has done his part (2026-12-21); an agent reads the publish log of the next release",
+    "2026-12-31, what this step waits for: the first release of @voidbrain/web-push after 0.1.0. There is nothing to release today: since 0.1.0 (2026-12-16) only a test of the package changed, not its code, and no change to it is planned. No step is planned for the release, because it would look ready to a queue. The change that next touches the code of packages/web-push plans it: an agent raises the version and writes the changelog, the owner pushes the tag and approves the environment \"npm\" (AGENTS.md, \"A release\"). Then an agent reads the publish log and this step closes. There is no token to fall back on; 0.1.0 stays if npm refuses."
   ],
   "dependsOn": [
     "F-001-T06"
@@ -33,10 +34,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-30",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. 2026-12-31: nothing to do until a release exists; reading its publish log is then 0.25 h.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -63,6 +64,10 @@
     {
       "pr": 26,
       "note": "read on main"
+    },
+    {
+      "pr": 32,
+      "note": "says what it waits for"
     }
   ],
   "areas": [
